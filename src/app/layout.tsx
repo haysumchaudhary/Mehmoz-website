@@ -1,28 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Archivo_Black, Noto_Sans_Arabic, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { PwaRegistrar } from '@/components/PwaInstallManager';
-
-const displayFont = Archivo_Black({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const sansFont = Plus_Jakarta_Sans({
-  weight: ['400', '500', '600', '700', '800'],
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const urduFont = Noto_Sans_Arabic({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['arabic'],
-  variable: '--font-urdu',
-  display: 'swap',
-});
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
@@ -73,12 +51,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      dir="ltr"
-      className={`${displayFont.variable} ${sansFont.variable} ${urduFont.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" dir="ltr" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        />
+      </head>
       <body className="min-h-screen bg-paper font-sans text-ink antialiased selection:bg-ink selection:text-white">
         <PwaRegistrar />
         {children}

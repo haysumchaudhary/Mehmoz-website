@@ -245,7 +245,7 @@ export function OrderConfirmationClient({
               target="_blank"
               rel="noopener noreferrer"
               data-testid="whatsapp-confirm-btn"
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-ink bg-ink px-5 py-3 text-sm font-bold text-white shadow-ink-sm transition hover:bg-ink-muted"
+              className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition hover:bg-brand-hover"
             >
               <MessageCircle className="h-4 w-4" />
               <span>{dict.sendViaWhatsapp}</span>
@@ -262,7 +262,7 @@ export function OrderConfirmationClient({
                       key={step}
                       className={`rounded-xl border p-2.5 text-center text-[11px] font-bold ${
                         done
-                          ? 'border-ink bg-ink text-white'
+                          ? 'border-brand bg-brand text-white'
                           : 'border-paper-border bg-paper text-ink-subtle'
                       }`}
                     >

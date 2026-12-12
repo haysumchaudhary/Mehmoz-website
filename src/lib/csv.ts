@@ -203,10 +203,14 @@ export function parseMenuCsv(rawCsv: string, defaultCurrency = 'PKR'): CsvImport
     }
     seenIds.add(id);
 
+    const ratingRaw = Number(get('rating'));
+    const reviewCountRaw = Number(get('review_count'));
+
     items.push({
       id,
       name,
       nameUr: get('name_ur') || undefined,
+      subtitle: get('subtitle') || undefined,
       category: get('category') || 'Homemade Specials',
       description: get('description'),
       descriptionUr: get('description_ur') || undefined,
@@ -219,6 +223,9 @@ export function parseMenuCsv(rawCsv: string, defaultCurrency = 'PKR'): CsvImport
       preOrderNotice: get('pre_order_notice'),
       variants: parseVariantsField(get('variants')),
       tags: parseTagsField(get('tags')),
+      rating: Number.isFinite(ratingRaw) && ratingRaw >= 1 && ratingRaw <= 5 ? ratingRaw : undefined,
+      reviewCount:
+        Number.isFinite(reviewCountRaw) && reviewCountRaw >= 0 ? Math.round(reviewCountRaw) : undefined,
       updatedAt: now,
     });
   }

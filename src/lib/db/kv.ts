@@ -1,10 +1,11 @@
 import { createInitialSettings } from '../seed';
-import type { BusinessSettings, MenuItem, Order } from '../types';
+import type { BusinessSettings, CustomerReview, MenuItem, Order } from '../types';
 
 const KEYS = {
   settings: 'mehmoz:v1:settings',
   menu: 'mehmoz:v1:menu',
   orders: 'mehmoz:v1:orders',
+  reviews: 'mehmoz:v1:reviews',
 } as const;
 
 function getKvConfig(): { url: string; token: string } {
@@ -95,4 +96,20 @@ export async function kvGetOrders(): Promise<Order[]> {
 export async function kvSaveOrders(orders: Order[]): Promise<Order[]> {
   await kvCommand(['SET', KEYS.orders, JSON.stringify(orders)]);
   return orders;
+}
+
+export async function kvGetReviews(): Promise<CustomerReview[]> {
+  const raw = await kvCommand<string | null>(['GET', KEYS.reviews]);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as CustomerReview[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function kvSaveReviews(reviews: CustomerReview[]): Promise<CustomerReview[]> {
+  await kvCommand(['SET', KEYS.reviews, JSON.stringify(reviews)]);
+  return reviews;
 }

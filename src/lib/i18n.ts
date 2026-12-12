@@ -1,15 +1,22 @@
 import type { Language, OrderStatus } from './types';
 
 export interface Dictionary {
+  navHome: string;
   navMenu: string;
+  navAbout: string;
+  navReviews: string;
   navLocation: string;
   navAdmin: string;
   cartButton: string;
+  orderOnlineCta: string;
   installApp: string;
   heroBadge: string;
+  heroHeadingLine1: string;
+  heroHeadingLine2: string;
   deliveryPromiseTitle: string;
   deliveryPromiseDesc: string;
   orderNow: string;
+  exploreMenu: string;
   orderWhatsapp: string;
   browseWhatsappCatalogue: string;
   getDirections: string;
@@ -28,6 +35,31 @@ export interface Dictionary {
   openAdminUpload: string;
   noSearchMatches: string;
   clearFilters: string;
+  standardEyebrow: string;
+  standardItalic: string;
+  standardHeading: string;
+  standardSubheading: string;
+  pillar1Title: string;
+  pillar1Desc: string;
+  pillar2Title: string;
+  pillar2Desc: string;
+  pillar3Title: string;
+  pillar3Desc: string;
+  pillar4Title: string;
+  pillar4Desc: string;
+  reviewsEyebrow: string;
+  reviewsHeading: string;
+  reviewsSubheading: string;
+  googleMapsRatingLabel: string;
+  googleReviewsCountLabel: string;
+  rateOnGoogleMaps: string;
+  leaveReviewTitle: string;
+  reviewNamePlaceholder: string;
+  reviewDishPlaceholder: string;
+  reviewCommentPlaceholder: string;
+  submitReviewBtn: string;
+  reviewThanks: string;
+  noReviewsYet: string;
   cartTitle: string;
   cartEmptyTitle: string;
   cartEmptyDesc: string;
@@ -77,39 +109,78 @@ export interface Dictionary {
 }
 
 const EN: Dictionary = {
+  navHome: 'Home',
   navMenu: 'Menu',
-  navLocation: 'Location & Contact',
+  navAbout: 'Standard',
+  navReviews: 'Reviews',
+  navLocation: 'Contact',
   navAdmin: 'Admin',
   cartButton: 'Cart',
+  orderOnlineCta: 'Order Online',
   installApp: 'Install App',
-  heroBadge: 'Homemade Food & Takeaway • Lahore',
+  heroBadge: 'HOME-STYLE FOOD • LAHORE',
+  heroHeadingLine1: 'MAKE EVERYONE',
+  heroHeadingLine2: 'HUNGRY.',
   deliveryPromiseTitle: '30-Minute Delivery & Fresh Prep',
   deliveryPromiseDesc:
-    'Every order targets a 30-minute preparation and delivery window once confirmed.',
+    'Comforting, homemade-style food prepared to make every meal feel special. Delivered in ~30 minutes or picked up fresh in Lahore.',
   orderNow: 'Order Now',
+  exploreMenu: 'Explore Menu',
   orderWhatsapp: 'WhatsApp Order',
   browseWhatsappCatalogue: 'View WhatsApp Catalogue',
   getDirections: 'Get Directions',
   callNow: 'Call',
   menuHeading: 'Fresh Homemade Menu',
   menuSubheading:
-    'Browse available dishes, pick portion options, and send your order directly to our kitchen.',
+    'Browse owner-verified dishes, pick portion options, and order in 30 minutes or less.',
   searchPlaceholder: 'Search dishes, categories, or tags...',
   allCategories: 'All',
-  addToCart: 'Add to Cart',
+  addToCart: 'Order Now',
   addedToCart: 'Added',
   unavailable: 'Unavailable',
   preOrderBadge: 'Pre-Order',
   emptyCatalogueTitle: 'Menu Catalogue Awaiting Owner Upload',
   emptyCatalogueBody:
-    'MEHMOZ keeps all menu items and prices 100% owner-verified. While our live web catalogue is being uploaded, you can browse the official WhatsApp Catalogue or message us directly to place an order.',
+    'MEHMOZ keeps all menu items and prices 100% owner-verified. While our live web catalogue is being uploaded, browse our official WhatsApp Catalogue or message us directly to place an order.',
   emptyCatalogueOwnerHint: 'Are you the MEHMOZ owner? Upload your CSV menu or add dishes in Admin.',
   openAdminUpload: 'Open Admin Catalogue Upload',
   noSearchMatches: 'No dishes match your search or category filter.',
   clearFilters: 'Clear Filters',
+  standardEyebrow: 'WHY GUESTS CHOOSE US',
+  standardItalic: 'Clean, Honest, Delicious',
+  standardHeading: 'THE MEHMOZ STANDARD',
+  standardSubheading:
+    'No commercial fillers, no recycled oils, and no exaggerated claims. Just honest home-style taste from our family kitchen.',
+  pillar1Title: 'HOME-STYLE FLAVOR',
+  pillar1Desc:
+    'Recipes curated to feel like they were made in a family kitchen, balancing authentic Lahore taste without heavy grease.',
+  pillar2Title: 'CLEAN HYGIENE',
+  pillar2Desc:
+    'Clean food handling, food-grade sealed packaging, and fresh ingredients sourced daily.',
+  pillar3Title: '30-MIN DELIVERY & PICKUP',
+  pillar3Desc:
+    'Order online or via WhatsApp. Fresh preparation targeting a 30-minute delivery or pickup turnaround.',
+  pillar4Title: 'NEIGHBORLY CARE',
+  pillar4Desc:
+    'Proudly serving neighbors at 130-F1, LDA Avenue One and surrounding Lahore communities with reliable consistency.',
+  reviewsEyebrow: 'ONLINE MAP RATING & REVIEWS',
+  reviewsHeading: 'LOVED BY LAHORE NEIGHBORS',
+  reviewsSubheading:
+    'Check our live Google Maps rating at 130-F1 LDA Avenue One and read verified customer feedback.',
+  googleMapsRatingLabel: 'Google Maps Rating',
+  googleReviewsCountLabel: 'Google Reviews',
+  rateOnGoogleMaps: 'Rate Us on Google Maps',
+  leaveReviewTitle: 'Share Your MEHMOZ Experience',
+  reviewNamePlaceholder: 'Your name',
+  reviewDishPlaceholder: 'Favorite dish (optional)',
+  reviewCommentPlaceholder: 'How was the taste, hygiene, and 30-min delivery?',
+  submitReviewBtn: 'Post Review',
+  reviewThanks: 'Thank you! Your review is now live.',
+  noReviewsYet:
+    'Be the first website customer to leave a review below, or view our Google Maps reviews directly.',
   cartTitle: 'Your Order Cart',
   cartEmptyTitle: 'Your cart is empty',
-  cartEmptyDesc: 'Add homemade dishes from the menu to start your takeaway or delivery order.',
+  cartEmptyDesc: 'Add homemade dishes from the menu to start your takeaway or 30-min delivery order.',
   subtotal: 'Subtotal',
   deliveryFee: 'Delivery Fee',
   deliveryFeePending: 'Confirmed with order',
@@ -140,16 +211,16 @@ const EN: Dictionary = {
   placingOrder: 'Submitting Order...',
   locationTitle: 'Location & Service Area',
   locationAreaNote:
-    'Exact street directions are shared upon order confirmation. Tap Get Directions for Google Maps.',
+    'Visit or order directly from 130-F1, LDA Avenue One, Lahore. Tap Get Directions for Google Maps.',
   contactTitle: 'Direct Contact & Ordering Channels',
   hoursTitle: 'Opening Hours',
   hoursPending:
     'Opening hours are awaiting confirmation — contact us on WhatsApp (0301 6128725) for today’s kitchen schedule.',
   deliveryAreasTitle: 'Delivery Coverage & Policies',
   deliveryAreasPending:
-    'Serving LDA Avenue One & surrounding Lahore areas. Delivery areas, fees, and minimum order rules can be confirmed via WhatsApp or set in Admin.',
+    'Serving 130-F1 LDA Avenue One & surrounding Lahore areas. Delivery areas, fees, and minimum order rules can be confirmed via WhatsApp or set in Admin.',
   minimumOrderLabel: 'Minimum Order',
-  footerRights: 'MEHMOZ Homemade Food & Takeaway. Fresh, hygienic homemade meals.',
+  footerRights: 'MEHMOZ Homemade Food & Takeaway • 130-F1, LDA Avenue One, Lahore.',
   orderRefLabel: 'Order Reference',
   orderReceivedTitle: 'Order Request Received',
   orderPendingBanner:
@@ -169,24 +240,32 @@ const EN: Dictionary = {
 };
 
 const UR: Dictionary = {
+  navHome: 'ہوم',
   navMenu: 'مینو',
-  navLocation: 'مقام اور رابطہ',
+  navAbout: 'معیار',
+  navReviews: 'ریویوز',
+  navLocation: 'رابطہ',
   navAdmin: 'ایڈمن',
   cartButton: 'کارٹ',
+  orderOnlineCta: 'آن لائن آرڈر',
   installApp: 'ایپ انسٹال کریں',
-  heroBadge: 'گھر کا بنا تازہ کھانا اور ٹیک اوے • لاہور',
+  heroBadge: 'گھر کا بنا تازہ کھانا • لاہور',
+  heroHeadingLine1: 'سب کو بھوکا',
+  heroHeadingLine2: 'بنا دیں۔',
   deliveryPromiseTitle: '30 منٹ میں ڈیلیوری اور تازہ تیاری',
-  deliveryPromiseDesc: 'تصدیق کے بعد ہر آرڈر کے لیے 30 منٹ میں تیاری اور ڈیلیوری کا ہدف۔',
+  deliveryPromiseDesc:
+    'گھر کے ذائقے والا صاف ستھرا کھانا جو ہر کھانے کو خاص بنائے۔ لاہور میں ~30 منٹ میں ڈیلیوری یا فوری ٹیک اوے۔',
   orderNow: 'ابھی آرڈر کریں',
-  orderWhatsapp: 'واٹس ایپ پر آرڈر کریں',
+  exploreMenu: 'مینو دیکھیں',
+  orderWhatsapp: 'واٹس ایپ پر آرڈر',
   browseWhatsappCatalogue: 'واٹس ایپ کیٹلاگ دیکھیں',
   getDirections: 'راستہ دیکھیں',
   callNow: 'کال کریں',
   menuHeading: 'تازہ گھریلو مینو',
-  menuSubheading: 'دستیاب کھانے دیکھیں، مقدار منتخب کریں اور اپنا آرڈر براہِ راست کچن کو بھیجیں۔',
+  menuSubheading: 'دستیاب کھانے دیکھیں، مقدار منتخب کریں اور 30 منٹ میں آرڈر حاصل کریں۔',
   searchPlaceholder: 'ڈش، کیٹیگری یا ٹیگ تلاش کریں...',
   allCategories: 'تمام',
-  addToCart: 'کارٹ میں شامل کریں',
+  addToCart: 'آرڈر کریں',
   addedToCart: 'شامل ہو گیا',
   unavailable: 'دستیاب نہیں',
   preOrderBadge: 'پری آرڈر',
@@ -197,9 +276,36 @@ const UR: Dictionary = {
   openAdminUpload: 'ایڈمن کیٹلاگ اپ لوڈ کھولیں',
   noSearchMatches: 'آپ کی تلاش کے مطابق کوئی ڈش نہیں ملی۔',
   clearFilters: 'فلٹر صاف کریں',
+  standardEyebrow: 'مہمان ہمیں کیوں چنتے ہیں',
+  standardItalic: 'صاف، خالص، مزیدار',
+  standardHeading: 'MEHMOZ کا معیار',
+  standardSubheading:
+    'کوئی ملاوٹ یا بازاری چکناہٹ نہیں۔ صرف خالص گھر جیسا ذائقہ اور صفائی۔',
+  pillar1Title: 'گھریلو ذائقہ',
+  pillar1Desc: 'ایسی ترکیبیں جو بالکل گھر کے کچن جیسا مستند لاہوری ذائقہ فراہم کریں۔',
+  pillar2Title: 'مکمل صفائی',
+  pillar2Desc: 'صاف ستھری تیاری، فوڈ گریڈ سیلڈ پیکنگ اور روزانہ کے تازہ اجزاء۔',
+  pillar3Title: '30 منٹ ڈیلیوری و پک اپ',
+  pillar3Desc: 'آن لائن یا واٹس ایپ پر آرڈر کریں — تصدیق کے بعد 30 منٹ میں ڈیلیوری یا پک اپ۔',
+  pillar4Title: 'پڑوسیوں کی خدمت',
+  pillar4Desc: '130-F1، ایل ڈی اے ایونیو ون اور قریبی لاہور علاقوں میں قابلِ اعتماد سروس۔',
+  reviewsEyebrow: 'آن لائن میپ ریٹنگ اور ریویوز',
+  reviewsHeading: 'لاہور کے صارفین کی پسند',
+  reviewsSubheading:
+    '130-F1 ایل ڈی اے ایونیو ون پر ہماری گوگل میپس ریٹنگ اور صارفین کی آراء دیکھیں۔',
+  googleMapsRatingLabel: 'گوگل میپس ریٹنگ',
+  googleReviewsCountLabel: 'گوگل ریویوز',
+  rateOnGoogleMaps: 'گوگل میپس پر ریٹنگ دیں',
+  leaveReviewTitle: 'اپنا تجربہ شیئر کریں',
+  reviewNamePlaceholder: 'آپ کا نام',
+  reviewDishPlaceholder: 'پسندیدہ ڈش (اختیاری)',
+  reviewCommentPlaceholder: 'کھانے کا ذائقہ، صفائی اور 30 منٹ ڈیلیوری کیسی لگی؟',
+  submitReviewBtn: 'ریویو جمع کروائیں',
+  reviewThanks: 'شکریہ! آپ کا ریویو شامل ہو گیا ہے۔',
+  noReviewsYet: 'ویب سائٹ پر پہلا ریویو لکھیں یا گوگل میپس پر ریویوز دیکھیں۔',
   cartTitle: 'آپ کا آرڈر کارٹ',
   cartEmptyTitle: 'آپ کا کارٹ خالی ہے',
-  cartEmptyDesc: 'ٹیک اوے یا ڈیلیوری آرڈر شروع کرنے کے لیے مینو سے کھانے شامل کریں۔',
+  cartEmptyDesc: 'ٹیک اوے یا 30 منٹ ڈیلیوری آرڈر شروع کرنے کے لیے مینو سے کھانے شامل کریں۔',
   subtotal: 'ذیلی کل',
   deliveryFee: 'ڈیلیوری چارجز',
   deliveryFeePending: 'آرڈر کے ساتھ تصدیق',
@@ -229,15 +335,15 @@ const UR: Dictionary = {
   placeOrder: 'آرڈر درخواست جمع کروائیں',
   placingOrder: 'آرڈر جمع ہو رہا ہے...',
   locationTitle: 'مقام اور سروس کا علاقہ',
-  locationAreaNote: 'مکمل پتہ آرڈر کی تصدیق پر شیئر کیا جاتا ہے۔ گوگل میپس کے لیے راستہ دیکھیں دبائیں۔',
+  locationAreaNote: '130-F1، ایل ڈی اے ایونیو ون، لاہور سے آرڈر یا پک اپ کریں۔ گوگل میپس کے لیے راستہ دیکھیں دبائیں۔',
   contactTitle: 'براہِ راست رابطہ اور آرڈر چینلز',
   hoursTitle: 'اوقاتِ کار',
   hoursPending: 'اوقاتِ کار کی تصدیق جاری ہے — آج کے اوقات کے لیے واٹس ایپ (0301 6128725) پر رابطہ کریں۔',
   deliveryAreasTitle: 'ڈیلیوری کے علاقے اور پالیسی',
   deliveryAreasPending:
-    'ایل ڈی اے ایونیو ون اور قریبی لاہور علاقوں میں سروس۔ ڈیلیوری فیس اور کم از کم آرڈر واٹس ایپ یا ایڈمن سے طے ہوتے ہیں۔',
+    '130-F1 ایل ڈی اے ایونیو ون اور قریبی لاہور علاقوں میں سروس۔ ڈیلیوری فیس اور کم از کم آرڈر واٹس ایپ یا ایڈمن سے طے ہوتے ہیں۔',
   minimumOrderLabel: 'کم از کم آرڈر',
-  footerRights: 'MEHMOZ ہوم میڈ فوڈ اینڈ ٹیک اوے۔ تازہ، صاف ستھرا گھریلو کھانا۔',
+  footerRights: 'MEHMOZ ہوم میڈ فوڈ اینڈ ٹیک اوے • 130-F1، ایل ڈی اے ایونیو ون، لاہور۔',
   orderRefLabel: 'آرڈر ریفرنس',
   orderReceivedTitle: 'آرڈر درخواست موصول ہو گئی',
   orderPendingBanner:

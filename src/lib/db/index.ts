@@ -1,21 +1,32 @@
-import type { BusinessSettings, MenuItem, Order, OrderStatus } from '../types';
+import type {
+  BusinessSettings,
+  CustomerReview,
+  MenuItem,
+  Order,
+  OrderStatus,
+} from '../types';
 import { mutateFileDb, readFileDb } from './file';
 import {
   kvGetMenu,
   kvGetOrders,
+  kvGetReviews,
   kvGetSettings,
   kvSaveMenu,
   kvSaveOrders,
+  kvSaveReviews,
   kvSaveSettings,
 } from './kv';
 import {
   pgDeleteMenuItem,
+  pgDeleteReview,
   pgGetOrder,
   pgGetSettings,
   pgListMenuItems,
   pgListOrders,
+  pgListReviews,
   pgSaveMenuItems,
   pgSaveOrder,
+  pgSaveReview,
   pgSaveSettings,
   pgUpsertMenuItem,
 } from './postgres';
@@ -283,5 +294,92 @@ export async function updateOrder(
       updatedAt: now,
     };
     return state.orders[idx];
+  });
+}
+
+export async function listReviews(approvedOnly = false): Promise<CustomerReview[]> {
+  const { backend } = getStorageMeta();
+  let all: CustomerReview[] = [];
+  if (backend === 'postgres') {
+    all = await pgListReviews();
+  } else if (backend === 'kv') {
+    all = await kvGetReviews();
+    all.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  } else {
+    const state = await readFileDb();
+    all = [...(state.reviews || [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+  return approvedOnly ? all.filter((r) => r.approved) : all;
+}
+
+export async function createReview(review: CustomerReview): Promise<CustomerReview> {
+  const { backend } = getStorageMeta();
+  if (backend === 'postgres') return pgSaveReview(review);
+  if (backend === 'kv') {
+    const reviews = await kvGetReviews();
+    reviews.unshift(review);
+    await kvSaveReviews(reviews);
+    return review;
+  }
+  return mutateFileDb((state) => {
+    if (!Array.isArray(state.reviews)) state.reviews = [];
+    state.reviews.unshift(review);
+    return review;
+  });
+}
+
+export async function updateReview(
+  id: string,
+  patch: { approved?: boolean }
+): Promise<CustomerReview | null> {
+  const { backend } = getStorageMeta();
+  if (backend === 'postgres') {
+    const all = await pgListReviews();
+    const found = all.find((r) => r.id === id);
+    if (!found) return null;
+    const next: CustomerReview = {
+      ...found,
+      approved: patch.approved !== undefined ? patch.approved : found.approved,
+    };
+    return pgSaveReview(next);
+  }
+  if (backend === 'kv') {
+    const reviews = await kvGetReviews();
+    const idx = reviews.findIndex((r) => r.id === id);
+    if (idx === -1) return null;
+    reviews[idx] = {
+      ...reviews[idx],
+      approved: patch.approved !== undefined ? patch.approved : reviews[idx].approved,
+    };
+    await kvSaveReviews(reviews);
+    return reviews[idx];
+  }
+  return mutateFileDb((state) => {
+    if (!Array.isArray(state.reviews)) state.reviews = [];
+    const idx = state.reviews.findIndex((r) => r.id === id);
+    if (idx === -1) return null;
+    state.reviews[idx] = {
+      ...state.reviews[idx],
+      approved: patch.approved !== undefined ? patch.approved : state.reviews[idx].approved,
+    };
+    return state.reviews[idx];
+  });
+}
+
+export async function deleteReview(id: string): Promise<boolean> {
+  const { backend } = getStorageMeta();
+  if (backend === 'postgres') return pgDeleteReview(id);
+  if (backend === 'kv') {
+    const reviews = await kvGetReviews();
+    const next = reviews.filter((r) => r.id !== id);
+    if (next.length === reviews.length) return false;
+    await kvSaveReviews(next);
+    return true;
+  }
+  return mutateFileDb((state) => {
+    if (!Array.isArray(state.reviews)) return false;
+    const before = state.reviews.length;
+    state.reviews = state.reviews.filter((r) => r.id !== id);
+    return state.reviews.length < before;
   });
 }

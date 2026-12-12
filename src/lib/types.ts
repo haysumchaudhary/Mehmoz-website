@@ -9,6 +9,7 @@ export interface MenuItem {
   id: string;
   name: string;
   nameUr?: string;
+  subtitle?: string;
   category: string;
   description: string;
   descriptionUr?: string;
@@ -21,7 +22,20 @@ export interface MenuItem {
   preOrderNotice: string;
   variants: MenuItemVariant[];
   tags: string[];
+  rating?: number;
+  reviewCount?: number;
   updatedAt: string;
+}
+
+export interface CustomerReview {
+  id: string;
+  authorName: string;
+  rating: number;
+  dishName?: string;
+  comment: string;
+  source: 'website' | 'google';
+  approved: boolean;
+  createdAt: string;
 }
 
 export type DeliveryFeePolicy = 'NEEDS_CONFIRMATION' | 'FREE' | 'FLAT' | 'THRESHOLD';
@@ -70,6 +84,8 @@ export interface BusinessSettings {
   currency: string;
   primaryColour: string;
   secondaryColour: string;
+  googleRating: number | null;
+  googleReviewCount: number | null;
   catalogueLastVerified: string | null;
   updatedAt: string;
 }
@@ -142,10 +158,12 @@ export interface StorefrontPayload {
   business: BusinessSettings;
   menu: MenuItem[];
   categories: string[];
+  reviews: CustomerReview[];
 }
 
 export interface DatabaseState {
   settings: BusinessSettings;
   menu: MenuItem[];
   orders: Order[];
+  reviews: CustomerReview[];
 }

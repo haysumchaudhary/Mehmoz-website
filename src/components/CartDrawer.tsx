@@ -169,7 +169,7 @@ export function CartDrawer({
               disabled={belowMinOrder}
               data-testid="proceed-checkout-btn"
               onClick={onCheckout}
-              className="mt-4 w-full rounded-xl border-2 border-ink bg-ink py-3 text-sm font-bold text-white shadow-ink-sm transition hover:bg-ink-muted disabled:cursor-not-allowed disabled:opacity-50"
+              className="mt-4 w-full rounded-full bg-brand py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
               {dict.proceedToCheckout}
             </button>

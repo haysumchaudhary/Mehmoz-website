@@ -4,14 +4,16 @@ import { useEffect, useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
 import { getDictionary } from '@/lib/i18n';
 import { formatPKR } from '@/lib/pricing';
-import type { BusinessSettings, Language, MenuItem } from '@/lib/types';
+import type { BusinessSettings, CustomerReview, Language, MenuItem } from '@/lib/types';
 import { CartDrawer } from './CartDrawer';
 import { CheckoutModal } from './CheckoutModal';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { Hero } from './Hero';
 import { LocationContact } from './LocationContact';
+import { MehmozStandardSection } from './MehmozStandardSection';
 import { MenuSection, type CartEntry } from './MenuSection';
+import { ReviewsSection } from './ReviewsSection';
 
 const CART_STORAGE_KEY = 'mehmoz_cart_v1';
 const LANG_STORAGE_KEY = 'mehmoz_lang_v1';
@@ -20,15 +22,18 @@ interface StorefrontAppProps {
   initialBusiness: BusinessSettings;
   initialMenu: MenuItem[];
   initialCategories: string[];
+  initialReviews: CustomerReview[];
 }
 
 export function StorefrontApp({
   initialBusiness,
   initialMenu,
   initialCategories,
+  initialReviews,
 }: StorefrontAppProps) {
   const [lang, setLang] = useState<Language>('en');
   const [cart, setCart] = useState<CartEntry[]>([]);
+  const [reviews, setReviews] = useState<CustomerReview[]>(initialReviews);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
@@ -42,7 +47,6 @@ export function StorefrontApp({
       if (savedCart) {
         const parsed = JSON.parse(savedCart);
         if (Array.isArray(parsed)) {
-          // Reconcile against live menu so prices & availability stay accurate
           const menuMap = new Map(initialMenu.map((m) => [m.id, m]));
           const reconciled: CartEntry[] = parsed
             .map((entry: CartEntry) => {
@@ -92,6 +96,24 @@ export function StorefrontApp({
   const dict = getDictionary(lang);
   const totalCount = cart.reduce((sum, entry) => sum + entry.quantity, 0);
   const subtotal = cart.reduce((sum, entry) => sum + entry.unitPrice * entry.quantity, 0);
+
+  const siteAvg =
+    reviews.length > 0
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+      : null;
+  const combinedRating =
+    siteAvg !== null && initialBusiness.googleRating !== null && initialBusiness.googleReviewCount
+      ? Math.round(
+          ((siteAvg * reviews.length +
+            initialBusiness.googleRating * initialBusiness.googleReviewCount) /
+            (reviews.length + initialBusiness.googleReviewCount)) *
+            10
+        ) / 10
+      : siteAvg !== null
+        ? Math.round(siteAvg * 10) / 10
+        : initialBusiness.googleRating;
+
+  const totalReviewCount = reviews.length + (initialBusiness.googleReviewCount ?? 0);
 
   function handleAddToCart(item: MenuItem, selectedVariant: string | null, unitPrice: number) {
     const key = `${item.id}::${selectedVariant || ''}`;
@@ -143,6 +165,8 @@ export function StorefrontApp({
           business={initialBusiness}
           dict={dict}
           hasMenuItems={initialMenu.length > 0}
+          totalReviewCount={totalReviewCount}
+          combinedRating={combinedRating}
         />
 
         <MenuSection
@@ -156,6 +180,15 @@ export function StorefrontApp({
           onUpdateQty={handleUpdateQty}
         />
 
+        <MehmozStandardSection dict={dict} />
+
+        <ReviewsSection
+          business={initialBusiness}
+          reviews={reviews}
+          dict={dict}
+          onReviewAdded={(rev) => setReviews((prev) => [rev, ...prev])}
+        />
+
         <LocationContact business={initialBusiness} dict={dict} />
       </main>
 
@@ -166,7 +199,7 @@ export function StorefrontApp({
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="flex w-full items-center justify-between rounded-2xl border-2 border-ink bg-ink px-5 py-3.5 text-sm font-bold text-white shadow-ink"
+            className="flex w-full items-center justify-between rounded-full bg-brand px-5 py-3.5 text-sm font-extrabold text-white shadow-xl"
           >
             <span className="inline-flex items-center gap-2">
               <ShoppingBag className="h-4 w-4" />

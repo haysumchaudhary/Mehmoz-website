@@ -12,7 +12,7 @@ export function toPublicOrderView(order: Order): PublicOrderView {
     deliveryArea: order.deliveryArea,
     deliveryAddressSummary:
       order.fulfilmentType === 'pickup'
-        ? 'Pickup at MEHMOZ, LDA Avenue One, Lahore'
+        ? 'Pickup at MEHMOZ, 130-F1, LDA Avenue One, Lahore'
         : order.deliveryArea || 'Delivery address recorded',
     preferredTime: order.preferredTime,
     items: order.items,

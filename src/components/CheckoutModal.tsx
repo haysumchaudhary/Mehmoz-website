@@ -85,7 +85,7 @@ export function CheckoutModal({
             deliveryAddress:
               fulfilmentType === 'delivery'
                 ? deliveryAddress
-                : 'Pickup at MEHMOZ, LDA Avenue One, Lahore',
+                : 'Pickup at MEHMOZ, 130-F1, LDA Avenue One, Lahore',
           })
         );
       } catch {
@@ -141,8 +141,8 @@ export function CheckoutModal({
                   onClick={() => setFulfilmentType('delivery')}
                   className={`flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold transition ${
                     fulfilmentType === 'delivery'
-                      ? 'border-ink bg-ink text-white'
-                      : 'border-paper-border bg-white text-ink hover:border-ink'
+                      ? 'border-brand bg-brand text-white'
+                      : 'border-paper-border bg-white text-ink hover:border-brand'
                   }`}
                 >
                   <Truck className="h-4 w-4" />
@@ -155,8 +155,8 @@ export function CheckoutModal({
                   onClick={() => setFulfilmentType('pickup')}
                   className={`flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-bold transition ${
                     fulfilmentType === 'pickup'
-                      ? 'border-ink bg-ink text-white'
-                      : 'border-paper-border bg-white text-ink hover:border-ink'
+                      ? 'border-brand bg-brand text-white'
+                      : 'border-paper-border bg-white text-ink hover:border-brand'
                   }`}
                 >
                   <Store className="h-4 w-4" />
@@ -319,7 +319,7 @@ export function CheckoutModal({
             type="submit"
             disabled={submitting}
             data-testid="submit-order-btn"
-            className="w-full rounded-xl border-2 border-ink bg-ink py-3.5 text-sm font-bold text-white shadow-ink-sm transition hover:bg-ink-muted disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-full bg-brand py-3.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-md transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? dict.placingOrder : dict.placeOrder}
           </button>

@@ -15,21 +15,20 @@ function getDbFilePath(): string {
 
 let writeQueue: Promise<unknown> = Promise.resolve();
 
-async function ensureState(): Promise<DatabaseState> {
-  const filePath = getDbFilePath();
+async function tryReadExisting(filePath: string): Promise<DatabaseState | null> {
   try {
     const raw = await fs.readFile(filePath, 'utf8');
     const parsed = JSON.parse(raw) as DatabaseState;
     if (parsed && parsed.settings && Array.isArray(parsed.menu) && Array.isArray(parsed.orders)) {
+      if (!Array.isArray(parsed.reviews)) {
+        parsed.reviews = [];
+      }
       return parsed;
     }
   } catch {
-    // Initialize fresh seed state
+    // Not created or unreadable yet
   }
-
-  const initial = createInitialDatabaseState();
-  await persistState(initial);
-  return initial;
+  return null;
 }
 
 async function persistState(state: DatabaseState): Promise<void> {
@@ -41,15 +40,29 @@ async function persistState(state: DatabaseState): Promise<void> {
   await fs.rename(tmpPath, filePath);
 }
 
+async function ensureStateInternal(): Promise<DatabaseState> {
+  const filePath = getDbFilePath();
+  const existing = await tryReadExisting(filePath);
+  if (existing) return existing;
+
+  const initial = createInitialDatabaseState();
+  await persistState(initial);
+  return initial;
+}
+
 export async function readFileDb(): Promise<DatabaseState> {
-  return ensureState();
+  const existing = await tryReadExisting(getDbFilePath());
+  if (existing) return existing;
+
+  // Serialize initial seed creation so concurrent reads never race on rename()
+  return mutateFileDb((state) => state);
 }
 
 export async function mutateFileDb<T>(
   mutator: (state: DatabaseState) => Promise<T> | T
 ): Promise<T> {
   const task = writeQueue.then(async () => {
-    const state = await ensureState();
+    const state = await ensureStateInternal();
     const result = await mutator(state);
     await persistState(state);
     return result;

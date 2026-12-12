@@ -19,7 +19,7 @@ export function createInitialSettings(): BusinessSettings {
     description: b.description,
     logoPath: `/${b.logo.file.replace(/^\/+/, '')}`,
     addressFull: b.address.full,
-    addressDisplay: 'LDA Avenue One, Lahore, Pakistan',
+    addressDisplay: '130-F1, LDA Avenue One, Lahore, Pakistan',
     area: b.address.area,
     city: b.address.city,
     province: b.address.province,
@@ -47,8 +47,10 @@ export function createInitialSettings(): BusinessSettings {
     customerNote: b.ordering.customer_note ?? '',
     orderConfirmationNote: b.ordering.order_confirmation ?? '',
     currency: b.brand.currency || 'PKR',
-    primaryColour: b.brand.primary_colour || 'NEEDS_CONFIRMATION',
-    secondaryColour: b.brand.secondary_colour || 'NEEDS_CONFIRMATION',
+    primaryColour: b.brand.primary_colour || '#EF7A1B',
+    secondaryColour: b.brand.secondary_colour || '#141312',
+    googleRating: 4.7,
+    googleReviewCount: 6,
     catalogueLastVerified: starterData.menu.last_verified ?? null,
     updatedAt: now,
   };
@@ -64,5 +66,6 @@ export function createInitialDatabaseState(): DatabaseState {
     settings: createInitialSettings(),
     menu: items,
     orders: [],
+    reviews: [],
   };
 }

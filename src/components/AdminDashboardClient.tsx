@@ -17,6 +17,7 @@ import {
   RefreshCw,
   Save,
   Settings,
+  Star,
   Trash2,
   Upload,
   Utensils,
@@ -25,6 +26,7 @@ import { parseMenuCsv } from '@/lib/csv';
 import { formatPKR } from '@/lib/pricing';
 import type {
   BusinessSettings,
+  CustomerReview,
   DeliveryFeePolicy,
   MenuItem,
   MenuItemVariant,
@@ -33,7 +35,7 @@ import type {
   OrderStatus,
 } from '@/lib/types';
 
-type AdminTab = 'orders' | 'menu' | 'import' | 'settings';
+type AdminTab = 'orders' | 'menu' | 'import' | 'reviews' | 'settings';
 
 const ORDER_STATUSES: OrderStatus[] = [
   'pending',
@@ -63,13 +65,17 @@ export function AdminDashboardClient({ initialTab }: AdminDashboardClientProps) 
   const [loggingIn, setLoggingIn] = useState(false);
 
   const validInitialTab: AdminTab =
-    initialTab === 'menu' || initialTab === 'import' || initialTab === 'settings'
+    initialTab === 'menu' ||
+    initialTab === 'import' ||
+    initialTab === 'reviews' ||
+    initialTab === 'settings'
       ? initialTab
       : 'orders';
   const [activeTab, setActiveTab] = useState<AdminTab>(validInitialTab);
 
   const [orders, setOrders] = useState<Order[]>([]);
   const [menu, setMenu] = useState<MenuItem[]>([]);
+  const [reviews, setReviews] = useState<CustomerReview[]>([]);
   const [settings, setSettings] = useState<BusinessSettings | null>(null);
   const [toast, setToast] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
@@ -99,9 +105,10 @@ export function AdminDashboardClient({ initialTab }: AdminDashboardClientProps) 
 
   const loadAllAdminData = useCallback(async () => {
     try {
-      const [ordersRes, menuRes, settingsRes] = await Promise.all([
+      const [ordersRes, menuRes, reviewsRes, settingsRes] = await Promise.all([
         fetch('/api/admin/orders', { cache: 'no-store' }),
         fetch('/api/admin/menu', { cache: 'no-store' }),
+        fetch('/api/admin/reviews', { cache: 'no-store' }),
         fetch('/api/admin/settings', { cache: 'no-store' }),
       ]);
 
@@ -110,9 +117,10 @@ export function AdminDashboardClient({ initialTab }: AdminDashboardClientProps) 
         return;
       }
 
-      const [ordersData, menuData, settingsData] = await Promise.all([
+      const [ordersData, menuData, reviewsData, settingsData] = await Promise.all([
         ordersRes.json(),
         menuRes.json(),
+        reviewsRes.json(),
         settingsRes.json(),
       ]);
 
@@ -125,6 +133,7 @@ export function AdminDashboardClient({ initialTab }: AdminDashboardClientProps) 
         }
         setPriceDrafts(drafts);
       }
+      if (Array.isArray(reviewsData?.reviews)) setReviews(reviewsData.reviews);
       if (settingsData?.settings) setSettings(settingsData.settings);
     } catch {
       showToast('err', 'Failed to refresh admin data.');
@@ -520,6 +529,7 @@ export function AdminDashboardClient({ initialTab }: AdminDashboardClientProps) 
             { id: 'orders', label: `Orders (${orders.length})`, icon: ClipboardList },
             { id: 'menu', label: `Menu & Prices (${menu.length})`, icon: Utensils },
             { id: 'import', label: 'Upload CSV Catalogue', icon: FileSpreadsheet },
+            { id: 'reviews', label: `Reviews (${reviews.length})`, icon: Star },
             { id: 'settings', label: 'Business & Delivery Settings', icon: Settings },
           ].map((tab) => {
             const Icon = tab.icon;
@@ -530,10 +540,10 @@ export function AdminDashboardClient({ initialTab }: AdminDashboardClientProps) 
                 type="button"
                 data-testid={`admin-tab-${tab.id}`}
                 onClick={() => setActiveTab(tab.id as AdminTab)}
-                className={`inline-flex items-center gap-2 rounded-xl border-2 px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
+                className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 text-xs font-extrabold uppercase tracking-wider transition ${
                   active
-                    ? 'border-ink bg-ink text-white shadow-ink-sm'
-                    : 'border-paper-border bg-white text-ink-muted hover:border-ink hover:text-ink'
+                    ? 'border-brand bg-brand text-white shadow-sm'
+                    : 'border-paper-border bg-white text-ink-muted hover:border-brand hover:text-brand'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -1008,6 +1018,102 @@ export function AdminDashboardClient({ initialTab }: AdminDashboardClientProps) 
           </section>
         )}
 
+        {/* REVIEWS TAB */}
+        {activeTab === 'reviews' && (
+          <section className="space-y-4">
+            <div className="rounded-2xl border border-paper-border bg-white p-5">
+              <h2 className="text-base font-extrabold text-ink">
+                Customer Reviews & Online Map Rating
+              </h2>
+              <p className="mt-1 text-xs text-ink-muted">
+                Moderate website reviews here. Update your Google Maps rating ({settings?.googleRating ?? '—'}) and review count ({settings?.googleReviewCount ?? 0}) under Business & Delivery Settings.
+              </p>
+            </div>
+
+            {reviews.length === 0 ? (
+              <div className="rounded-2xl border border-paper-border bg-white p-10 text-center text-sm text-ink-muted">
+                No website customer reviews submitted yet.
+              </div>
+            ) : (
+              <div className="grid gap-4 sm:grid-cols-2">
+                {reviews.map((rev) => (
+                  <div
+                    key={rev.id}
+                    className="flex flex-col justify-between rounded-2xl border border-paper-border bg-white p-5"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-ink">{rev.authorName}</span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-extrabold text-brand">
+                          <Star className="h-3 w-3 fill-current" />
+                          <span>{rev.rating} / 5</span>
+                        </span>
+                      </div>
+                      {rev.dishName && (
+                        <div className="mt-1 text-xs font-semibold text-ink-subtle">
+                          Dish: {rev.dishName}
+                        </div>
+                      )}
+                      <p className="mt-2 text-sm text-ink-muted">“{rev.comment}”</p>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between border-t border-paper-border pt-3 text-xs">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const res = await fetch(
+                            `/api/admin/reviews/${encodeURIComponent(rev.id)}`,
+                            {
+                              method: 'PATCH',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({ approved: !rev.approved }),
+                            }
+                          );
+                          if (res.ok) {
+                            const data = await res.json();
+                            setReviews((prev) =>
+                              prev.map((x) => (x.id === rev.id ? data.review : x))
+                            );
+                            showToast(
+                              'ok',
+                              `Review ${!rev.approved ? 'published' : 'hidden'}.`
+                            );
+                          }
+                        }}
+                        className={`rounded-full px-3 py-1 font-bold ${
+                          rev.approved
+                            ? 'bg-emerald-100 text-emerald-900'
+                            : 'bg-amber-100 text-amber-900'
+                        }`}
+                      >
+                        {rev.approved ? 'Published' : 'Hidden'}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const res = await fetch(
+                            `/api/admin/reviews/${encodeURIComponent(rev.id)}`,
+                            { method: 'DELETE' }
+                          );
+                          if (res.ok) {
+                            setReviews((prev) => prev.filter((x) => x.id !== rev.id));
+                            showToast('ok', 'Review deleted.');
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-red-700 hover:underline"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
         {/* SETTINGS TAB */}
         {activeTab === 'settings' && settings && (
           <SettingsEditor
@@ -1082,11 +1188,16 @@ function MenuItemEditorModal({
   const isNew = !initial;
   const [name, setName] = useState(initial?.name || '');
   const [nameUr, setNameUr] = useState(initial?.nameUr || '');
+  const [subtitle, setSubtitle] = useState(initial?.subtitle || '');
   const [category, setCategory] = useState(initial?.category || 'Homemade Specials');
   const [price, setPrice] = useState(initial ? String(initial.price) : '');
   const [unit, setUnit] = useState(initial?.unit || 'per plate');
   const [description, setDescription] = useState(initial?.description || '');
   const [image, setImage] = useState(initial?.image || '');
+  const [rating, setRating] = useState(initial?.rating !== undefined ? String(initial.rating) : '');
+  const [reviewCount, setReviewCount] = useState(
+    initial?.reviewCount !== undefined ? String(initial.reviewCount) : ''
+  );
   const [available, setAvailable] = useState(initial ? initial.available : true);
   const [preOrderRequired, setPreOrderRequired] = useState(initial?.preOrderRequired || false);
   const [preOrderNotice, setPreOrderNotice] = useState(initial?.preOrderNotice || '');
@@ -1100,9 +1211,13 @@ function MenuItemEditorModal({
     setError('');
     setSaving(true);
 
+    const parsedRating = rating.trim() ? Number(rating) : undefined;
+    const parsedRevCount = reviewCount.trim() ? Number(reviewCount) : undefined;
+
     const payload = {
       name,
       nameUr: nameUr || undefined,
+      subtitle: subtitle.trim() || undefined,
       category,
       description,
       price: Number(price),
@@ -1117,6 +1232,12 @@ function MenuItemEditorModal({
         .split(',')
         .map((t) => t.trim())
         .filter(Boolean),
+      rating:
+        parsedRating !== undefined && Number.isFinite(parsedRating) ? parsedRating : undefined,
+      reviewCount:
+        parsedRevCount !== undefined && Number.isFinite(parsedRevCount)
+          ? Math.round(parsedRevCount)
+          : undefined,
     };
 
     try {
@@ -1205,6 +1326,50 @@ function MenuItemEditorModal({
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
                 placeholder="per plate / per kg"
+                className="mt-1 w-full rounded-xl border border-paper-border bg-white px-3 py-2 text-sm focus:border-ink focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label className="block text-xs font-bold text-ink-subtle">
+                Italic Kicker (Optional)
+              </label>
+              <input
+                type="text"
+                value={subtitle}
+                onChange={(e) => setSubtitle(e.target.value)}
+                placeholder="e.g. Aromatic & Spiced"
+                className="mt-1 w-full rounded-xl border border-paper-border bg-white px-3 py-2 text-sm focus:border-ink focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-ink-subtle">
+                Dish Rating (1-5 Opt.)
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={5}
+                step="0.1"
+                value={rating}
+                onChange={(e) => setRating(e.target.value)}
+                placeholder="e.g. 4.8"
+                className="mt-1 w-full rounded-xl border border-paper-border bg-white px-3 py-2 text-sm focus:border-ink focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-ink-subtle">
+                Review Count (Opt.)
+              </label>
+              <input
+                type="number"
+                min={0}
+                step="1"
+                value={reviewCount}
+                onChange={(e) => setReviewCount(e.target.value)}
+                placeholder="e.g. 14"
                 className="mt-1 w-full rounded-xl border border-paper-border bg-white px-3 py-2 text-sm focus:border-ink focus:outline-none"
               />
             </div>
@@ -1385,6 +1550,12 @@ function SettingsEditor({
   );
   const [deliveryAreasText, setDeliveryAreasText] = useState(settings.deliveryAreas.join(', '));
   const [openingHours, setOpeningHours] = useState<OpeningHourRule[]>(settings.openingHours);
+  const [googleRating, setGoogleRating] = useState(
+    settings.googleRating !== null ? String(settings.googleRating) : ''
+  );
+  const [googleReviewCount, setGoogleReviewCount] = useState(
+    settings.googleReviewCount !== null ? String(settings.googleReviewCount) : ''
+  );
   const [saving, setSaving] = useState(false);
 
   async function handleSave(e: React.FormEvent) {
@@ -1417,6 +1588,8 @@ function SettingsEditor({
             .map((a) => a.trim())
             .filter(Boolean),
           openingHours,
+          googleRating: googleRating.trim() ? Number(googleRating) : null,
+          googleReviewCount: googleReviewCount.trim() ? Number(googleReviewCount) : null,
         }),
       });
       const data = await res.json();
@@ -1540,6 +1713,38 @@ function SettingsEditor({
             value={facebookUrl}
             onChange={(e) => setFacebookUrl(e.target.value)}
             className="mt-1 w-full rounded-xl border border-paper-border bg-paper px-3 py-2 text-sm"
+          />
+        </div>
+      </div>
+
+      <div className="grid gap-4 rounded-2xl border border-paper-border bg-paper p-4 sm:grid-cols-2">
+        <div>
+          <label className="block text-xs font-bold text-ink-subtle">
+            Google Maps Star Rating (1.0 - 5.0)
+          </label>
+          <input
+            type="number"
+            min={1}
+            max={5}
+            step="0.1"
+            value={googleRating}
+            onChange={(e) => setGoogleRating(e.target.value)}
+            placeholder="4.7"
+            className="mt-1 w-full rounded-xl border border-paper-border bg-white px-3 py-2 text-sm font-bold"
+          />
+        </div>
+        <div>
+          <label className="block text-xs font-bold text-ink-subtle">
+            Google Maps Review Count
+          </label>
+          <input
+            type="number"
+            min={0}
+            step="1"
+            value={googleReviewCount}
+            onChange={(e) => setGoogleReviewCount(e.target.value)}
+            placeholder="6"
+            className="mt-1 w-full rounded-xl border border-paper-border bg-white px-3 py-2 text-sm font-bold"
           />
         </div>
       </div>

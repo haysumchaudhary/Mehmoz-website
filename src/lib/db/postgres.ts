@@ -1,6 +1,6 @@
 import { Pool } from 'pg';
 import { createInitialSettings } from '../seed';
-import type { BusinessSettings, MenuItem, Order } from '../types';
+import type { BusinessSettings, CustomerReview, MenuItem, Order } from '../types';
 
 let poolInstance: Pool | null = null;
 let initPromise: Promise<void> | null = null;
@@ -53,6 +53,13 @@ async function ensureSchema(): Promise<Pool> {
           payload JSONB NOT NULL,
           created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+      `);
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS mehmoz_reviews (
+          id TEXT PRIMARY KEY,
+          payload JSONB NOT NULL,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
       `);
 
@@ -173,4 +180,29 @@ export async function pgSaveOrder(order: Order): Promise<Order> {
     [order.id, JSON.stringify(order), order.createdAt, order.updatedAt]
   );
   return order;
+}
+
+export async function pgListReviews(): Promise<CustomerReview[]> {
+  const pool = await ensureSchema();
+  const res = await pool.query<{ payload: CustomerReview }>(
+    'SELECT payload FROM mehmoz_reviews ORDER BY created_at DESC'
+  );
+  return res.rows.map((r) => r.payload);
+}
+
+export async function pgSaveReview(review: CustomerReview): Promise<CustomerReview> {
+  const pool = await ensureSchema();
+  await pool.query(
+    `INSERT INTO mehmoz_reviews (id, payload, created_at)
+     VALUES ($1, $2::jsonb, $3::timestamptz)
+     ON CONFLICT (id) DO UPDATE SET payload = EXCLUDED.payload`,
+    [review.id, JSON.stringify(review), review.createdAt]
+  );
+  return review;
+}
+
+export async function pgDeleteReview(id: string): Promise<boolean> {
+  const pool = await ensureSchema();
+  const res = await pool.query('DELETE FROM mehmoz_reviews WHERE id = $1', [id]);
+  return (res.rowCount ?? 0) > 0;
 }

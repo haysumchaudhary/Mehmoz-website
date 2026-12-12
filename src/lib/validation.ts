@@ -15,6 +15,7 @@ export const menuItemInputSchema = z.object({
     .optional(),
   name: z.string().trim().min(1, 'Item name is required').max(120),
   nameUr: z.string().trim().max(120).optional(),
+  subtitle: z.string().trim().max(80).optional(),
   category: z.string().trim().min(1, 'Category is required').max(80),
   description: z.string().trim().max(600).default(''),
   descriptionUr: z.string().trim().max(600).optional(),
@@ -27,6 +28,8 @@ export const menuItemInputSchema = z.object({
   preOrderNotice: z.string().trim().max(240).default(''),
   variants: z.array(variantSchema).max(20).default([]),
   tags: z.array(z.string().trim().min(1).max(40)).max(20).default([]),
+  rating: z.number().min(1).max(5).optional(),
+  reviewCount: z.number().int().min(0).max(100000).optional(),
 });
 
 export const menuItemPatchSchema = menuItemInputSchema.partial();
@@ -130,4 +133,17 @@ export const businessSettingsPatchSchema = z.object({
   orderConfirmationNote: z.string().trim().max(400).optional(),
   primaryColour: z.string().trim().max(40).optional(),
   secondaryColour: z.string().trim().max(40).optional(),
+  googleRating: z.number().min(1).max(5).nullable().optional(),
+  googleReviewCount: z.number().int().min(0).max(100000).nullable().optional(),
+});
+
+export const createReviewSchema = z.object({
+  authorName: z.string().trim().min(2, 'Please enter your name').max(80),
+  rating: z.number().int().min(1).max(5),
+  dishName: z.string().trim().max(100).optional(),
+  comment: z.string().trim().min(5, 'Please write a short review').max(600),
+});
+
+export const reviewPatchSchema = z.object({
+  approved: z.boolean(),
 });

@@ -1,6 +1,6 @@
 # MEHMOZ Homemade Food & Takeaway — Ordering Website, PWA & Admin
 
-Official web ordering platform, installable Progressive Web App (PWA), REST API, and Admin Dashboard for **MEHMOZ** (`LDA Avenue One, Lahore, Pakistan`).
+Official web ordering platform, installable Progressive Web App (PWA), REST API, and Admin Dashboard for **MEHMOZ** (`130-F1, LDA Avenue One, Lahore, Pakistan`).
 
 ## Key Features
 - **Brand-Faithful Design & Favicon**: Built directly around `public/assets/mehmoz-logo.png` (monochrome ink-black & warm cream paper palette, bold display typography paired with clean geometric sans-serif and Urdu RTL typography) plus multi-size favicons (`favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`).

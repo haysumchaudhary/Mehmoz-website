@@ -48,6 +48,7 @@ export async function POST(req: NextRequest) {
     id: data.id || makeId(data.name),
     name: data.name,
     nameUr: data.nameUr || undefined,
+    subtitle: data.subtitle || undefined,
     category: data.category,
     description: data.description,
     descriptionUr: data.descriptionUr || undefined,
@@ -60,6 +61,8 @@ export async function POST(req: NextRequest) {
     preOrderNotice: data.preOrderNotice,
     variants: data.variants,
     tags: data.tags,
+    rating: data.rating,
+    reviewCount: data.reviewCount,
     updatedAt: new Date().toISOString(),
   };
 

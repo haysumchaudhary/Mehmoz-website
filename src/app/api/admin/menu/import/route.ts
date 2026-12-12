@@ -62,6 +62,7 @@ export async function POST(req: NextRequest) {
         id: d.id || `item-${i + 1}-${Date.now()}`,
         name: d.name,
         nameUr: d.nameUr,
+        subtitle: d.subtitle,
         category: d.category,
         description: d.description,
         descriptionUr: d.descriptionUr,
@@ -74,6 +75,8 @@ export async function POST(req: NextRequest) {
         preOrderNotice: d.preOrderNotice,
         variants: d.variants,
         tags: d.tags,
+        rating: d.rating,
+        reviewCount: d.reviewCount,
         updatedAt: now,
       });
     }

@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
     deliveryArea: input.deliveryArea?.trim() || undefined,
     deliveryAddress:
       input.fulfilmentType === 'pickup'
-        ? 'Pickup at MEHMOZ, LDA Avenue One, Lahore'
+        ? 'Pickup at MEHMOZ, 130-F1, LDA Avenue One, Lahore'
         : input.deliveryAddress.trim(),
     preferredTime: input.preferredTime?.trim() || undefined,
     items: calc.items,

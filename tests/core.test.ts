@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import {
   createAdminSessionToken,
@@ -7,18 +10,21 @@ import {
   verifyAdminSessionToken,
 } from '../src/lib/auth';
 import { parseMenuCsv, serializeMenuToCsv, serializeOrdersToCsv } from '../src/lib/csv';
+import { readFileDb } from '../src/lib/db/file';
 import { buildOrderItemsAndTotals, calculateDeliveryFee } from '../src/lib/pricing';
 import { createInitialSettings } from '../src/lib/seed';
 import type { MenuItem, Order } from '../src/lib/types';
-import { createOrderSchema } from '../src/lib/validation';
+import { createOrderSchema, createReviewSchema } from '../src/lib/validation';
 
 test('seed settings preserve verified business data without invented details', () => {
   const settings = createInitialSettings();
   assert.equal(settings.name, 'MEHMOZ');
-  assert.equal(settings.addressDisplay, 'LDA Avenue One, Lahore, Pakistan');
+  assert.equal(settings.addressDisplay, '130-F1, LDA Avenue One, Lahore, Pakistan');
   assert.equal(settings.phoneDisplay, '0301 6128725');
   assert.equal(settings.whatsappNumber, '923016128725');
   assert.equal(settings.estimatedDeliveryMinutes, 30);
+  assert.equal(settings.googleRating, 4.7);
+  assert.equal(settings.googleReviewCount, 6);
   assert.equal(settings.deliveryFeePolicy, 'NEEDS_CONFIRMATION');
   assert.deepEqual(settings.deliveryAreas, []);
   assert.deepEqual(settings.openingHours, []);
@@ -147,4 +153,41 @@ test('admin auth tokens sign and verify cleanly and mask phone numbers', () => {
   assert.equal(verifyAdminSessionToken(token), true);
   assert.equal(verifyAdminSessionToken(`${token}tampered`), false);
   assert.equal(maskPhoneNumber('03016128725'), '*******8725');
+});
+
+test('review submission validates rating bounds and comment length', () => {
+  assert.equal(
+    createReviewSchema.safeParse({
+      authorName: 'Zainab',
+      rating: 5,
+      dishName: 'Desi Chicken Karahi',
+      comment: 'Fresh homemade taste and delivered within 30 minutes!',
+    }).success,
+    true
+  );
+
+  assert.equal(
+    createReviewSchema.safeParse({
+      authorName: 'Zainab',
+      rating: 6,
+      comment: 'Invalid rating',
+    }).success,
+    false
+  );
+});
+
+test('concurrent readFileDb calls safely initialize fresh DB without EPERM race', async () => {
+  const tmpFile = path.join(os.tmpdir(), `mehmoz-concurrent-test-${Date.now()}.json`);
+  const prev = process.env.MEHMOZ_DATA_FILE;
+  process.env.MEHMOZ_DATA_FILE = tmpFile;
+  try {
+    const [a, b, c] = await Promise.all([readFileDb(), readFileDb(), readFileDb()]);
+    assert.equal(a.settings.name, 'MEHMOZ');
+    assert.equal(b.settings.addressDisplay, '130-F1, LDA Avenue One, Lahore, Pakistan');
+    assert.deepEqual(c.reviews, []);
+  } finally {
+    if (prev === undefined) delete process.env.MEHMOZ_DATA_FILE;
+    else process.env.MEHMOZ_DATA_FILE = prev;
+    await fs.rm(tmpFile, { force: true });
+  }
 });

@@ -9,9 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['var(--font-display)', 'Impact', 'sans-serif'],
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        arabic: ['var(--font-urdu)', 'Noto Sans Arabic', 'Tahoma', 'sans-serif'],
+        display: ['"Archivo Black"', 'Impact', '"Arial Black"', 'sans-serif'],
+        sans: [
+          '"Plus Jakarta Sans"',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'sans-serif',
+        ],
+        arabic: ['"Noto Sans Arabic"', '"Segoe UI"', 'Tahoma', 'Arial', 'sans-serif'],
       },
       colors: {
         ink: {

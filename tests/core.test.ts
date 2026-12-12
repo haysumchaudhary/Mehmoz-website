@@ -10,6 +10,7 @@ import {
   verifyAdminSessionToken,
 } from '../src/lib/auth';
 import { parseMenuCsv, serializeMenuToCsv, serializeOrdersToCsv } from '../src/lib/csv';
+import { normalizeSettings } from '../src/lib/db';
 import { readFileDb } from '../src/lib/db/file';
 import { buildOrderItemsAndTotals, calculateDeliveryFee } from '../src/lib/pricing';
 import { createInitialSettings } from '../src/lib/seed';
@@ -190,4 +191,23 @@ test('concurrent readFileDb calls safely initialize fresh DB without EPERM race'
     else process.env.MEHMOZ_DATA_FILE = prev;
     await fs.rm(tmpFile, { force: true });
   }
+});
+
+test('normalizeSettings upgrades legacy DB payloads missing googleRating or new address', () => {
+  const legacy = {
+    name: 'MEHMOZ',
+    addressDisplay: 'LDA Avenue One, Lahore, Pakistan',
+    addressStatus: 'AREA_CONFIRMED_FULL_STREET_ADDRESS_NOT_PROVIDED',
+  };
+  const normalized = normalizeSettings(legacy);
+  assert.equal(normalized.googleRating, 4.7);
+  assert.equal(normalized.googleReviewCount, 6);
+  assert.equal(normalized.addressDisplay, '130-F1, LDA Avenue One, Lahore, Pakistan');
+  assert.deepEqual(normalized.deliveryAreas, []);
+  assert.deepEqual(normalized.openingHours, []);
+
+  // Explicit admin null stays null without becoming undefined
+  const cleared = normalizeSettings({ googleRating: null, googleReviewCount: 0 });
+  assert.equal(cleared.googleRating, null);
+  assert.equal(cleared.googleReviewCount, 0);
 });

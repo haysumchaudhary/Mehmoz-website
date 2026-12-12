@@ -1,3 +1,4 @@
+import { createInitialSettings } from '../seed';
 import type {
   BusinessSettings,
   CustomerReview,
@@ -49,12 +50,50 @@ export function getStorageMeta(): { backend: StorageBackend; persistent: boolean
   return { backend: 'local-file', persistent: true };
 }
 
+export function normalizeSettings(
+  raw: Partial<BusinessSettings> | null | undefined
+): BusinessSettings {
+  const defaults = createInitialSettings();
+  if (!raw || typeof raw !== 'object') return defaults;
+
+  const merged: BusinessSettings = {
+    ...defaults,
+    ...raw,
+    deliveryAreas: Array.isArray(raw.deliveryAreas) ? raw.deliveryAreas : defaults.deliveryAreas,
+    openingHours: Array.isArray(raw.openingHours) ? raw.openingHours : defaults.openingHours,
+    estimatedDeliveryMinutes:
+      typeof raw.estimatedDeliveryMinutes === 'number' &&
+      Number.isFinite(raw.estimatedDeliveryMinutes) &&
+      raw.estimatedDeliveryMinutes > 0
+        ? raw.estimatedDeliveryMinutes
+        : defaults.estimatedDeliveryMinutes,
+    flatDeliveryFee:
+      raw.flatDeliveryFee === undefined ? defaults.flatDeliveryFee : raw.flatDeliveryFee,
+    freeDeliveryAbove:
+      raw.freeDeliveryAbove === undefined ? defaults.freeDeliveryAbove : raw.freeDeliveryAbove,
+    minimumOrder: raw.minimumOrder === undefined ? defaults.minimumOrder : raw.minimumOrder,
+    googleRating: raw.googleRating === undefined ? defaults.googleRating : raw.googleRating,
+    googleReviewCount:
+      raw.googleReviewCount === undefined ? defaults.googleReviewCount : raw.googleReviewCount,
+  };
+
+  // Upgrade unconfirmed area placeholder from initial deployment to owner-confirmed 130-F1 address
+  if (merged.addressStatus === 'AREA_CONFIRMED_FULL_STREET_ADDRESS_NOT_PROVIDED') {
+    merged.addressFull = defaults.addressFull;
+    merged.addressDisplay = defaults.addressDisplay;
+    merged.area = defaults.area;
+    merged.addressStatus = defaults.addressStatus;
+  }
+
+  return merged;
+}
+
 export async function getSettings(): Promise<BusinessSettings> {
   const { backend } = getStorageMeta();
-  if (backend === 'postgres') return pgGetSettings();
-  if (backend === 'kv') return kvGetSettings();
+  if (backend === 'postgres') return normalizeSettings(await pgGetSettings());
+  if (backend === 'kv') return normalizeSettings(await kvGetSettings());
   const state = await readFileDb();
-  return state.settings;
+  return normalizeSettings(state.settings);
 }
 
 export async function updateSettings(
@@ -79,15 +118,15 @@ export async function updateSettings(
   };
 
   if (backend === 'postgres') {
-    const current = await pgGetSettings();
+    const current = normalizeSettings(await pgGetSettings());
     return pgSaveSettings(applyPatch(current));
   }
   if (backend === 'kv') {
-    const current = await kvGetSettings();
+    const current = normalizeSettings(await kvGetSettings());
     return kvSaveSettings(applyPatch(current));
   }
   return mutateFileDb((state) => {
-    state.settings = applyPatch(state.settings);
+    state.settings = applyPatch(normalizeSettings(state.settings));
     return state.settings;
   });
 }

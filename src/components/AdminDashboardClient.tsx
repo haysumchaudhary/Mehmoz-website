@@ -1540,21 +1540,25 @@ function SettingsEditor({
     settings.deliveryFeePolicy
   );
   const [flatDeliveryFee, setFlatDeliveryFee] = useState(
-    settings.flatDeliveryFee !== null ? String(settings.flatDeliveryFee) : ''
+    settings.flatDeliveryFee != null ? String(settings.flatDeliveryFee) : ''
   );
   const [freeDeliveryAbove, setFreeDeliveryAbove] = useState(
-    settings.freeDeliveryAbove !== null ? String(settings.freeDeliveryAbove) : ''
+    settings.freeDeliveryAbove != null ? String(settings.freeDeliveryAbove) : ''
   );
   const [minimumOrder, setMinimumOrder] = useState(
-    settings.minimumOrder !== null ? String(settings.minimumOrder) : ''
+    settings.minimumOrder != null ? String(settings.minimumOrder) : ''
   );
-  const [deliveryAreasText, setDeliveryAreasText] = useState(settings.deliveryAreas.join(', '));
-  const [openingHours, setOpeningHours] = useState<OpeningHourRule[]>(settings.openingHours);
+  const [deliveryAreasText, setDeliveryAreasText] = useState(
+    (Array.isArray(settings.deliveryAreas) ? settings.deliveryAreas : []).join(', ')
+  );
+  const [openingHours, setOpeningHours] = useState<OpeningHourRule[]>(
+    Array.isArray(settings.openingHours) ? settings.openingHours : []
+  );
   const [googleRating, setGoogleRating] = useState(
-    settings.googleRating !== null ? String(settings.googleRating) : ''
+    settings.googleRating != null ? String(settings.googleRating) : ''
   );
   const [googleReviewCount, setGoogleReviewCount] = useState(
-    settings.googleReviewCount !== null ? String(settings.googleReviewCount) : ''
+    settings.googleReviewCount != null ? String(settings.googleReviewCount) : ''
   );
   const [saving, setSaving] = useState(false);
 

@@ -12,7 +12,7 @@ import {
   Truck,
 } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
-import { formatPKR } from '@/lib/pricing';
+import { formatPKR, toFiniteNumber } from '@/lib/pricing';
 import type { BusinessSettings } from '@/lib/types';
 
 interface LocationContactProps {
@@ -21,6 +21,13 @@ interface LocationContactProps {
 }
 
 export function LocationContact({ business, dict }: LocationContactProps) {
+  const googleRating = toFiniteNumber(business.googleRating);
+  const googleReviewCount = toFiniteNumber(business.googleReviewCount) ?? 0;
+  const flatDeliveryFee = toFiniteNumber(business.flatDeliveryFee);
+  const freeDeliveryAbove = toFiniteNumber(business.freeDeliveryAbove);
+  const minimumOrder = toFiniteNumber(business.minimumOrder);
+  const deliveryAreas = Array.isArray(business.deliveryAreas) ? business.deliveryAreas : [];
+  const openingHours = Array.isArray(business.openingHours) ? business.openingHours : [];
   const mapEmbedQuery = encodeURIComponent(
     `${business.addressDisplay || '130-F1, LDA Avenue One, Lahore, Pakistan'}`
   );
@@ -71,14 +78,14 @@ export function LocationContact({ business, dict }: LocationContactProps) {
                 <div className="mt-0.5 text-sm font-bold text-white">
                   {business.addressDisplay}
                 </div>
-                {business.googleRating !== null && (
+                {googleRating !== null && (
                   <div className="mt-1 flex items-center gap-1.5 text-xs">
                     <Star className="h-3.5 w-3.5 fill-[#F5A623] text-[#F5A623]" />
                     <span className="font-extrabold text-white tabular-nums">
-                      {business.googleRating.toFixed(1)} / 5
+                      {googleRating.toFixed(1)} / 5
                     </span>
                     <span className="text-white/70">
-                      ({business.googleReviewCount ?? 0} Google Reviews)
+                      ({googleReviewCount} Google Reviews)
                     </span>
                   </div>
                 )}
@@ -178,9 +185,9 @@ export function LocationContact({ business, dict }: LocationContactProps) {
                   <span>{dict.hoursTitle}</span>
                 </div>
 
-                {business.openingHours.length > 0 ? (
+                {openingHours.length > 0 ? (
                   <ul className="mt-4 space-y-2 text-sm">
-                    {business.openingHours.map((slot) => (
+                    {openingHours.map((slot) => (
                       <li
                         key={slot.day}
                         className="flex items-center justify-between border-b border-paper-border pb-1.5 last:border-none"
@@ -213,9 +220,9 @@ export function LocationContact({ business, dict }: LocationContactProps) {
                 </div>
 
                 <div className="mt-3 space-y-3 text-xs text-ink-muted">
-                  {business.deliveryAreas.length > 0 ? (
+                  {deliveryAreas.length > 0 ? (
                     <div className="flex flex-wrap gap-1.5">
-                      {business.deliveryAreas.map((area) => (
+                      {deliveryAreas.map((area) => (
                         <span
                           key={area}
                           className="rounded-full border border-paper-border bg-white px-3 py-1 font-semibold text-ink"
@@ -234,20 +241,20 @@ export function LocationContact({ business, dict }: LocationContactProps) {
                       <span className="font-bold text-ink">
                         {business.deliveryFeePolicy === 'FREE'
                           ? dict.deliveryFeeFree
-                          : business.deliveryFeePolicy === 'FLAT' && business.flatDeliveryFee !== null
-                            ? formatPKR(business.flatDeliveryFee, business.currency)
+                          : business.deliveryFeePolicy === 'FLAT' && flatDeliveryFee !== null
+                            ? formatPKR(flatDeliveryFee, business.currency)
                             : business.deliveryFeePolicy === 'THRESHOLD' &&
-                                business.flatDeliveryFee !== null
-                              ? `${formatPKR(business.flatDeliveryFee, business.currency)} (Free above ${formatPKR(business.freeDeliveryAbove || 0, business.currency)})`
+                                flatDeliveryFee !== null
+                              ? `${formatPKR(flatDeliveryFee, business.currency)} (Free above ${formatPKR(freeDeliveryAbove ?? 0, business.currency)})`
                               : dict.deliveryFeePending}
                       </span>
                     </div>
 
-                    {business.minimumOrder !== null && (
+                    {minimumOrder !== null && (
                       <div className="flex justify-between">
                         <span>{dict.minimumOrderLabel}:</span>
                         <span className="font-bold text-ink tabular-nums">
-                          {formatPKR(business.minimumOrder, business.currency)}
+                          {formatPKR(minimumOrder, business.currency)}
                         </span>
                       </div>
                     )}

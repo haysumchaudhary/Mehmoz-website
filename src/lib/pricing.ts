@@ -1,7 +1,16 @@
 import type { BusinessSettings, FulfilmentType, MenuItem, OrderItem } from './types';
 
+export function toFiniteNumber(value: unknown): number | null {
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value === 'string' && value.trim() !== '') {
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return null;
+}
+
 export function formatPKR(amount: number, currency = 'PKR'): string {
-  const rounded = Math.round(amount);
+  const rounded = Math.round(Number.isFinite(amount) ? amount : 0);
   return `${currency} ${rounded.toLocaleString('en-PK')}`;
 }
 
@@ -44,11 +53,13 @@ export function calculateDeliveryFee(
   switch (settings.deliveryFeePolicy) {
     case 'FREE':
       return 0;
-    case 'FLAT':
-      return settings.flatDeliveryFee !== null ? Math.max(0, Number(settings.flatDeliveryFee)) : null;
+    case 'FLAT': {
+      const flat = toFiniteNumber(settings.flatDeliveryFee);
+      return flat !== null ? Math.max(0, flat) : null;
+    }
     case 'THRESHOLD': {
-      const flat = settings.flatDeliveryFee !== null ? Math.max(0, Number(settings.flatDeliveryFee)) : 0;
-      const threshold = settings.freeDeliveryAbove !== null ? Number(settings.freeDeliveryAbove) : null;
+      const flat = Math.max(0, toFiniteNumber(settings.flatDeliveryFee) ?? 0);
+      const threshold = toFiniteNumber(settings.freeDeliveryAbove);
       if (threshold !== null && subtotal >= threshold) {
         return 0;
       }
@@ -113,14 +124,10 @@ export function buildOrderItemsAndTotals(
 
   const subtotal = Math.round(items.reduce((sum, item) => sum + item.lineTotal, 0) * 100) / 100;
 
-  if (
-    errors.length === 0 &&
-    settings.minimumOrder !== null &&
-    settings.minimumOrder > 0 &&
-    subtotal < settings.minimumOrder
-  ) {
+  const minOrder = toFiniteNumber(settings.minimumOrder);
+  if (errors.length === 0 && minOrder !== null && minOrder > 0 && subtotal < minOrder) {
     errors.push(
-      `Minimum order amount is ${formatPKR(settings.minimumOrder, settings.currency)}.`
+      `Minimum order amount is ${formatPKR(minOrder, settings.currency)}.`
     );
   }
 

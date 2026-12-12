@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ExternalLink, MapPin, MessageSquarePlus, Star } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
+import { toFiniteNumber } from '@/lib/pricing';
 import type { BusinessSettings, CustomerReview } from '@/lib/types';
 
 interface ReviewsSectionProps {
@@ -25,23 +26,26 @@ export function ReviewsSection({
   const [submitting, setSubmitting] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
+  const googleRating = toFiniteNumber(business.googleRating);
+  const googleCount = toFiniteNumber(business.googleReviewCount) ?? 0;
+
   const siteAvg =
     reviews.length > 0
       ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
       : null;
 
   const displayScore =
-    siteAvg !== null && business.googleRating !== null && business.googleReviewCount
+    siteAvg !== null && googleRating !== null && googleCount > 0
       ? Math.round(
-          ((siteAvg * reviews.length + business.googleRating * business.googleReviewCount) /
-            (reviews.length + business.googleReviewCount)) *
+          ((siteAvg * reviews.length + googleRating * googleCount) /
+            (reviews.length + googleCount)) *
             10
         ) / 10
       : siteAvg !== null
         ? Math.round(siteAvg * 10) / 10
-        : business.googleRating;
+        : googleRating;
 
-  const totalCount = reviews.length + (business.googleReviewCount ?? 0);
+  const totalCount = reviews.length + googleCount;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -124,8 +128,8 @@ export function ReviewsSection({
                 <div className="flex items-center justify-between">
                   <span>Google Maps Rating</span>
                   <span className="font-bold text-white tabular-nums">
-                    {business.googleRating !== null ? `${business.googleRating.toFixed(1)} / 5` : 'Pending'}{' '}
-                    ({business.googleReviewCount ?? 0})
+                    {googleRating !== null ? `${googleRating.toFixed(1)} / 5` : 'Pending'}{' '}
+                    ({googleCount})
                   </span>
                 </div>
                 <div className="flex items-center justify-between">

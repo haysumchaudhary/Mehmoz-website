@@ -13,7 +13,7 @@ import {
   UtensilsCrossed,
 } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
-import { formatPKR, normalizeMenuImagePath } from '@/lib/pricing';
+import { formatPKR, normalizeMenuImagePath, toFiniteNumber } from '@/lib/pricing';
 import type { BusinessSettings, Language, MenuItem } from '@/lib/types';
 
 export interface CartEntry {
@@ -222,6 +222,9 @@ export function MenuSection({
                   const displayDesc =
                     lang === 'ur' && item.descriptionUr ? item.descriptionUr : item.description;
                   const kicker = item.subtitle || item.category;
+                  const itemRating = toFiniteNumber(item.rating);
+                  const itemReviewCount = toFiniteNumber(item.reviewCount);
+                  const businessGoogleRating = toFiniteNumber(business.googleRating);
 
                   return (
                     <article
@@ -288,7 +291,7 @@ export function MenuSection({
                           </h3>
                         </div>
 
-                        {(item.rating !== undefined || business.googleRating !== null) && (
+                        {(itemRating !== null || businessGoogleRating !== null) && (
                           <div className="mt-1.5 flex items-center gap-1.5 text-xs">
                             <span
                               className={`inline-flex items-center gap-0.5 ${
@@ -299,13 +302,13 @@ export function MenuSection({
                                 <Star key={s} className="h-3 w-3 fill-current" />
                               ))}
                             </span>
-                            {item.rating !== undefined && (
+                            {itemRating !== null && (
                               <span className="font-bold text-white tabular-nums">
-                                {item.rating.toFixed(1)}
+                                {itemRating.toFixed(1)}
                               </span>
                             )}
-                            {item.reviewCount !== undefined && (
-                              <span className="text-white/70">({item.reviewCount})</span>
+                            {itemReviewCount !== null && (
+                              <span className="text-white/70">({itemReviewCount})</span>
                             )}
                           </div>
                         )}

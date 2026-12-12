@@ -2,7 +2,7 @@
 
 import { Clock, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
-import { calculateDeliveryFee, formatPKR } from '@/lib/pricing';
+import { calculateDeliveryFee, formatPKR, toFiniteNumber } from '@/lib/pricing';
 import type { BusinessSettings } from '@/lib/types';
 import type { CartEntry } from './MenuSection';
 
@@ -31,10 +31,8 @@ export function CartDrawer({
 
   const subtotal = cart.reduce((sum, entry) => sum + entry.unitPrice * entry.quantity, 0);
   const deliveryFeePreview = calculateDeliveryFee(subtotal, 'delivery', business);
-  const belowMinOrder =
-    business.minimumOrder !== null &&
-    business.minimumOrder > 0 &&
-    subtotal < business.minimumOrder;
+  const minOrder = toFiniteNumber(business.minimumOrder);
+  const belowMinOrder = minOrder !== null && minOrder > 0 && subtotal < minOrder;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[1px]">
@@ -158,9 +156,9 @@ export function CartDrawer({
               </div>
             </div>
 
-            {belowMinOrder && business.minimumOrder !== null && (
+            {belowMinOrder && minOrder !== null && (
               <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900">
-                {dict.minimumOrderLabel}: {formatPKR(business.minimumOrder, business.currency)}
+                {dict.minimumOrderLabel}: {formatPKR(minOrder, business.currency)}
               </div>
             )}
 

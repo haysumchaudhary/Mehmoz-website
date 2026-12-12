@@ -2,6 +2,7 @@
 
 import { Clock, MapPin, MessageCircle, Phone, ShoppingBag, Star, Utensils } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
+import { toFiniteNumber } from '@/lib/pricing';
 import type { BusinessSettings } from '@/lib/types';
 
 interface HeroProps {
@@ -19,9 +20,9 @@ export function Hero({
   totalReviewCount,
   combinedRating,
 }: HeroProps) {
-  const deliveryMinutes = business.estimatedDeliveryMinutes || 30;
-  const ratingScore = combinedRating ?? business.googleRating;
-  const ratingCount = totalReviewCount || business.googleReviewCount || 0;
+  const deliveryMinutes = toFiniteNumber(business.estimatedDeliveryMinutes) ?? 30;
+  const ratingScore = toFiniteNumber(combinedRating) ?? toFiniteNumber(business.googleRating);
+  const ratingCount = totalReviewCount || toFiniteNumber(business.googleReviewCount) || 0;
 
   return (
     <section id="top" className="relative bg-white pb-8">

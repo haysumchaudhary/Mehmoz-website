@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { ShoppingBag } from 'lucide-react';
 import { getDictionary } from '@/lib/i18n';
-import { formatPKR } from '@/lib/pricing';
+import { formatPKR, toFiniteNumber } from '@/lib/pricing';
 import type { BusinessSettings, CustomerReview, Language, MenuItem } from '@/lib/types';
 import { CartDrawer } from './CartDrawer';
 import { CheckoutModal } from './CheckoutModal';
@@ -33,7 +33,9 @@ export function StorefrontApp({
 }: StorefrontAppProps) {
   const [lang, setLang] = useState<Language>('en');
   const [cart, setCart] = useState<CartEntry[]>([]);
-  const [reviews, setReviews] = useState<CustomerReview[]>(initialReviews);
+  const [reviews, setReviews] = useState<CustomerReview[]>(
+    Array.isArray(initialReviews) ? initialReviews : []
+  );
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
@@ -97,23 +99,25 @@ export function StorefrontApp({
   const totalCount = cart.reduce((sum, entry) => sum + entry.quantity, 0);
   const subtotal = cart.reduce((sum, entry) => sum + entry.unitPrice * entry.quantity, 0);
 
+  const googleRating = toFiniteNumber(initialBusiness?.googleRating);
+  const googleReviewCount = toFiniteNumber(initialBusiness?.googleReviewCount) ?? 0;
+
   const siteAvg =
     reviews.length > 0
       ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
       : null;
   const combinedRating =
-    siteAvg !== null && initialBusiness.googleRating !== null && initialBusiness.googleReviewCount
+    siteAvg !== null && googleRating !== null && googleReviewCount > 0
       ? Math.round(
-          ((siteAvg * reviews.length +
-            initialBusiness.googleRating * initialBusiness.googleReviewCount) /
-            (reviews.length + initialBusiness.googleReviewCount)) *
+          ((siteAvg * reviews.length + googleRating * googleReviewCount) /
+            (reviews.length + googleReviewCount)) *
             10
         ) / 10
       : siteAvg !== null
         ? Math.round(siteAvg * 10) / 10
-        : initialBusiness.googleRating;
+        : googleRating;
 
-  const totalReviewCount = reviews.length + (initialBusiness.googleReviewCount ?? 0);
+  const totalReviewCount = reviews.length + googleReviewCount;
 
   function handleAddToCart(item: MenuItem, selectedVariant: string | null, unitPrice: number) {
     const key = `${item.id}::${selectedVariant || ''}`;

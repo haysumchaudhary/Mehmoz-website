@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build outputs
+.next/
+out/
+build/
+dist/
+
+# Environment variables (never commit secrets!)
+.env
+.env*.local
+
+# Local database state
+.data/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
+.vercel

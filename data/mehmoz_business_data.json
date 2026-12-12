@@ -1,0 +1,99 @@
+{
+  "business": {
+    "name": "MEHMOZ",
+    "display_name": "MEHMOZ Homemade Food & Takeaway",
+    "tagline": "Make Everyone Hungry, Make Others Zoom.",
+    "description": "Fresh, hygienic, homemade-style food for families and the local community. Browse the menu and place your order through the MEHMOZ ordering channels.",
+    "logo": {
+      "file": "assets/mehmoz-logo.png",
+      "status": "UPLOADED",
+      "instructions": "Official logo supplied by the owner. Use assets/mehmoz-logo.png as the brand logo; preserve the original artwork and proportions."
+    },
+    "address": {
+      "full": "MEHMOZ, LDA Avenue One, Lahore, Punjab, Pakistan",
+      "area": "LDA Avenue One",
+      "city": "Lahore",
+      "province": "Punjab",
+      "country": "Pakistan",
+      "map_url": "https://maps.app.goo.gl/vwG5CQkm6aFZbBj77",
+      "status": "AREA_CONFIRMED_FULL_STREET_ADDRESS_NOT_PROVIDED",
+      "display_instruction": "Display “LDA Avenue One, Lahore, Pakistan” as the public address. Use the Google Maps link for the Get Directions action. Do not invent a street number, block, house number or coordinates."
+    },
+    "contact": {
+      "phone_display": "0301 6128725",
+      "phone_e164": "+923016128725",
+      "whatsapp_number": "923016128725",
+      "whatsapp_chat_url": "https://wa.me/923016128725",
+      "whatsapp_catalogue_url": "https://wa.me/c/923016128725",
+      "email": "",
+      "instagram_url": "",
+      "facebook_url": ""
+    },
+    "ordering": {
+      "primary_method": "Website/app order form with WhatsApp contact option",
+      "whatsapp_order_url": "https://wa.me/923016128725",
+      "catalogue_url": "https://wa.me/c/923016128725",
+      "order_confirmation": "Orders should be marked pending until MEHMOZ confirms availability, price, delivery details and estimated preparation time.",
+      "customer_note": "Please confirm current menu availability and prices before payment."
+    },
+    "service": {
+      "delivery_available": true,
+      "pickup_available": true,
+      "delivery_areas": [],
+      "delivery_fee_policy": "NEEDS_CONFIRMATION",
+      "minimum_order": null,
+      "opening_hours": [],
+      "notes": "Add confirmed delivery areas, delivery charges, minimum order and opening hours before publishing."
+    },
+    "brand": {
+      "primary_colour": "NEEDS_CONFIRMATION",
+      "secondary_colour": "NEEDS_CONFIRMATION",
+      "currency": "PKR",
+      "language": [
+        "English",
+        "Urdu"
+      ]
+    }
+  },
+  "menu": {
+    "source": "MEHMOZ WhatsApp Catalogue",
+    "source_url": "https://wa.me/c/923016128725",
+    "last_verified": null,
+    "items": [],
+    "instructions": "Populate items from the current WhatsApp catalogue. Do not invent item names, descriptions, prices, sizes or availability. Use menu_items_template.csv as the import template."
+  },
+  "menu_item_schema": {
+    "id": "unique-stable-id",
+    "name": "Menu item name",
+    "category": "Category",
+    "description": "Short description",
+    "price": 0,
+    "currency": "PKR",
+    "unit": "per plate / per kg / per dozen / other",
+    "image": "assets/menu/item-image.jpg",
+    "available": true,
+    "pre_order_required": false,
+    "pre_order_notice": "",
+    "variants": [],
+    "tags": []
+  },
+  "app_features_requested": [
+    "Home page with MEHMOZ logo, business details and featured menu items",
+    "Menu browsing with categories, item photos, descriptions and current prices",
+    "Search and category filters",
+    "Cart with quantity controls and order total",
+    "Checkout form for customer name, phone, delivery or pickup, address and order notes",
+    "WhatsApp order/confirmation option",
+    "Order status: pending, confirmed, preparing, ready, out for delivery, completed, cancelled",
+    "Admin dashboard to add/edit menu items, prices, photos and availability",
+    "Admin dashboard to view and manage orders",
+    "Delivery fee and minimum order settings controlled by admin",
+    "Mobile-friendly responsive website and installable app/PWA",
+    "English and Urdu-ready interface"
+  ],
+  "data_safety": {
+    "customer_data": "Collect only information needed to fulfil an order. Restrict customer phone numbers and addresses to authorized administrators and do not expose them publicly.",
+    "payments": "Do not collect or store card PINs, passwords or sensitive payment credentials. Add a payment gateway only after the business owner selects and configures one.",
+    "publishing": "Do not publish this starter data until all NEEDS_CONFIRMATION fields have been checked by MEHMOZ."
+  }
+}

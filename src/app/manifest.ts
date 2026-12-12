@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       'Fresh, hygienic, homemade-style food for families in LDA Avenue One, Lahore. Order takeaway or 30-minute delivery.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#FAF8F4',
-    theme_color: '#111111',
+    background_color: '#141312',
+    theme_color: '#EF7A1B',
     orientation: 'portrait-primary',
     categories: ['food', 'shopping'],
     icons: [

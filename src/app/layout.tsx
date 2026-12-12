@@ -9,11 +9,11 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'MEHMOZ Homemade Food & Takeaway | Order Online (30-Min Delivery)',
+    default: 'MEHMOZ Homemade Food & Takeaway | 130-F1 LDA Avenue One, Lahore',
     template: '%s | MEHMOZ',
   },
   description:
-    'Fresh, hygienic, homemade-style food from MEHMOZ in LDA Avenue One, Lahore. Place takeaway or 30-minute delivery orders online or via WhatsApp.',
+    'Fresh, hygienic, homemade-style food from MEHMOZ at 130-F1, LDA Avenue One, Lahore. Place takeaway or 30-minute delivery orders online or via WhatsApp.',
   applicationName: 'MEHMOZ',
   manifest: '/manifest.webmanifest',
   icons: {
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'MEHMOZ Homemade Food & Takeaway',
     description:
-      'Make Everyone Hungry, Make Others Zoom. Order fresh homemade-style food in Lahore with 30-minute estimated delivery.',
+      'Make Everyone Hungry, Make Others Zoom. Order fresh homemade-style food from 130-F1 LDA Avenue One, Lahore with 30-minute estimated delivery.',
     type: 'website',
     images: ['/assets/mehmoz-logo.png'],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#111111',
+  themeColor: '#EF7A1B',
   width: 'device-width',
   initialScale: 1,
 };
@@ -57,10 +57,10 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         />
       </head>
-      <body className="min-h-screen bg-paper font-sans text-ink antialiased selection:bg-ink selection:text-white">
+      <body className="min-h-screen bg-white font-sans text-ink antialiased selection:bg-brand selection:text-white">
         <PwaRegistrar />
         {children}
       </body>

@@ -9,7 +9,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Archivo Black"', 'Impact', '"Arial Black"', 'sans-serif'],
+        display: ['"Barlow Condensed"', '"Archivo Black"', 'Impact', 'sans-serif'],
+        wordmark: ['"Archivo Black"', 'Impact', 'sans-serif'],
+        serifAccent: ['"Playfair Display"', 'Georgia', 'serif'],
         sans: [
           '"Plus Jakarta Sans"',
           '-apple-system',
@@ -21,16 +23,28 @@ const config: Config = {
         arabic: ['"Noto Sans Arabic"', '"Segoe UI"', 'Tahoma', 'Arial', 'sans-serif'],
       },
       colors: {
+        brand: {
+          DEFAULT: '#EF7A1B',
+          hover: '#D96810',
+          soft: '#FFF1E5',
+          glow: '#FF9A44',
+        },
+        charcoal: {
+          DEFAULT: '#141312',
+          card: '#1B1917',
+          elevated: '#24211E',
+          border: '#2E2B28',
+        },
         ink: {
-          DEFAULT: '#111111',
-          muted: '#3F3F3C',
-          subtle: '#6B6A65',
+          DEFAULT: '#141312',
+          muted: '#4A4744',
+          subtle: '#75716B',
         },
         paper: {
-          DEFAULT: '#FAF8F4',
+          DEFAULT: '#FAF8F5',
           pure: '#FFFFFF',
-          warm: '#F2EFE8',
-          border: '#E4DFD4',
+          warm: '#F3EFE9',
+          border: '#E6E1D8',
         },
       },
       boxShadow: {

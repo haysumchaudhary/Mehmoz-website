@@ -10,14 +10,14 @@
       "instructions": "Official logo supplied by the owner. Use assets/mehmoz-logo.png as the brand logo; preserve the original artwork and proportions."
     },
     "address": {
-      "full": "MEHMOZ, LDA Avenue One, Lahore, Punjab, Pakistan",
-      "area": "LDA Avenue One",
+      "full": "MEHMOZ, 130-F1, LDA Avenue One, Lahore, Punjab, Pakistan",
+      "area": "130-F1, LDA Avenue One",
       "city": "Lahore",
       "province": "Punjab",
       "country": "Pakistan",
       "map_url": "https://maps.app.goo.gl/vwG5CQkm6aFZbBj77",
-      "status": "AREA_CONFIRMED_FULL_STREET_ADDRESS_NOT_PROVIDED",
-      "display_instruction": "Display “LDA Avenue One, Lahore, Pakistan” as the public address. Use the Google Maps link for the Get Directions action. Do not invent a street number, block, house number or coordinates."
+      "status": "CONFIRMED_BY_OWNER",
+      "display_instruction": "Display “130-F1, LDA Avenue One, Lahore, Pakistan” as the public address. Use the Google Maps link for the Get Directions action."
     },
     "contact": {
       "phone_display": "0301 6128725",
@@ -46,8 +46,8 @@
       "notes": "Add confirmed delivery areas, delivery charges, minimum order and opening hours before publishing."
     },
     "brand": {
-      "primary_colour": "NEEDS_CONFIRMATION",
-      "secondary_colour": "NEEDS_CONFIRMATION",
+      "primary_colour": "#EF7A1B",
+      "secondary_colour": "#141312",
       "currency": "PKR",
       "language": [
         "English",

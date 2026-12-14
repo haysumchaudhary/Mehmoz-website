@@ -27,25 +27,29 @@ export function Hero({
   return (
     <section id="top" className="relative bg-white pb-8">
       <div className="relative overflow-hidden bg-charcoal text-white">
-        {/* Culinary food backdrop photo */}
+        {/* Optional culinary food backdrop photo (hides cleanly if asset missing) */}
         <img
           src="/assets/hero-feast.jpg"
-          alt="MEHMOZ fresh homemade-style meal"
-          className="absolute inset-0 h-full w-full object-cover object-right opacity-85"
+          alt=""
+          aria-hidden="true"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+          }}
+          className="absolute inset-0 h-full w-full object-cover object-right opacity-35"
         />
 
         {/* Atmospheric charcoal gradient overlay for high contrast */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#141312] via-[#141312]/80 to-[#141312]/25 rtl:bg-gradient-to-l"
+          className="absolute inset-0 bg-gradient-to-r from-[#141312] via-[#141312]/85 to-[#141312]/55 rtl:bg-gradient-to-l"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#141312]/90 via-transparent to-[#141312]/40"
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 md:pb-24 md:pt-16">
-          <div className="max-w-2xl space-y-5">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 pb-20 pt-10 sm:px-6 md:pb-24 md:pt-14 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-white backdrop-blur-sm">
                 {dict.heroBadge}
@@ -140,6 +144,52 @@ export function Hero({
                   {business.phoneDisplay}
                 </span>
               </a>
+            </div>
+          </div>
+
+          {/* Right Panel: Official MEHMOZ Brand Logo Showcase */}
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <div className="relative w-full max-w-sm">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-4 rounded-[2rem] bg-brand/25 blur-2xl"
+              />
+              <div
+                data-testid="hero-logo-panel"
+                className="relative overflow-hidden rounded-3xl border-2 border-brand/70 bg-white shadow-2xl"
+              >
+                <div className="flex items-center justify-center bg-white p-6 sm:p-8">
+                  <img
+                    src={business.logoPath || '/assets/mehmoz-logo.png'}
+                    alt={`${business.name} — ${business.tagline}`}
+                    className="h-auto w-full max-w-[260px] object-contain"
+                  />
+                </div>
+                <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-brand/30 bg-charcoal-card px-2 py-3 text-center text-white rtl:divide-x-reverse">
+                  <div>
+                    <div className="font-display text-base text-brand tabular-nums">
+                      ~{deliveryMinutes} MIN
+                    </div>
+                    <div className="text-[10px] font-semibold uppercase tracking-wider text-white/70">
+                      Delivery
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-display text-base text-white tabular-nums">
+                      {ratingScore !== null ? `${ratingScore.toFixed(1)} ★` : 'Takeaway'}
+                    </div>
+                    <div className="text-[10px] font-semibold uppercase tracking-wider text-white/70">
+                      {ratingScore !== null ? 'Map Rating' : 'Pickup'}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-display text-base text-white">130-F1</div>
+                    <div className="text-[10px] font-semibold uppercase tracking-wider text-white/70">
+                      LDA Ave 1
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

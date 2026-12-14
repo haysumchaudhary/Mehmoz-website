@@ -5,7 +5,7 @@ import { ShoppingBag } from 'lucide-react';
 import { getDictionary } from '@/lib/i18n';
 import { formatPKR, toFiniteNumber } from '@/lib/pricing';
 import type { BusinessSettings, CustomerReview, Language, MenuItem } from '@/lib/types';
-import { CartDrawer } from './CartDrawer';
+import { CartDrawer, FloatingSideCart } from './CartDrawer';
 import { CheckoutModal } from './CheckoutModal';
 import { Footer } from './Footer';
 import { Header } from './Header';
@@ -14,6 +14,7 @@ import { LocationContact } from './LocationContact';
 import { MehmozStandardSection } from './MehmozStandardSection';
 import { MenuSection, type CartEntry } from './MenuSection';
 import { ReviewsSection } from './ReviewsSection';
+import { StorySection } from './StorySection';
 
 const CART_STORAGE_KEY = 'mehmoz_cart_v1';
 const LANG_STORAGE_KEY = 'mehmoz_lang_v1';
@@ -36,6 +37,7 @@ export function StorefrontApp({
   const [reviews, setReviews] = useState<CustomerReview[]>(
     Array.isArray(initialReviews) ? initialReviews : []
   );
+  const [sideCartVisible, setSideCartVisible] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
@@ -139,6 +141,7 @@ export function StorefrontApp({
         },
       ];
     });
+    setSideCartVisible(true);
   }
 
   function handleUpdateQty(key: string, delta: number) {
@@ -147,6 +150,9 @@ export function StorefrontApp({
         .map((c) => (c.key === key ? { ...c, quantity: c.quantity + delta } : c))
         .filter((c) => c.quantity > 0)
     );
+    if (delta > 0) {
+      setSideCartVisible(true);
+    }
   }
 
   function handleRemoveItem(key: string) {
@@ -186,6 +192,8 @@ export function StorefrontApp({
 
         <MehmozStandardSection dict={dict} />
 
+        <StorySection dict={dict} />
+
         <ReviewsSection
           business={initialBusiness}
           reviews={reviews}
@@ -197,6 +205,20 @@ export function StorefrontApp({
       </main>
 
       <Footer business={initialBusiness} dict={dict} />
+
+      <FloatingSideCart
+        visible={sideCartVisible && !cartOpen && !checkoutOpen}
+        onDismiss={() => setSideCartVisible(false)}
+        cart={cart}
+        business={initialBusiness}
+        dict={dict}
+        onUpdateQty={handleUpdateQty}
+        onRemoveItem={handleRemoveItem}
+        onCheckout={() => {
+          setSideCartVisible(false);
+          setCheckoutOpen(true);
+        }}
+      />
 
       {totalCount > 0 && !cartOpen && !checkoutOpen && (
         <div className="fixed inset-x-4 bottom-4 z-30 md:hidden">

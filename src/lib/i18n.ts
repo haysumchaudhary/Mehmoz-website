@@ -4,6 +4,7 @@ export interface Dictionary {
   navHome: string;
   navMenu: string;
   navAbout: string;
+  navStory: string;
   navReviews: string;
   navLocation: string;
   navAdmin: string;
@@ -47,6 +48,21 @@ export interface Dictionary {
   pillar3Desc: string;
   pillar4Title: string;
   pillar4Desc: string;
+  storyEyebrow: string;
+  storyQuoteHeading: string;
+  storyBody: string;
+  readFullStory: string;
+  storyPageEyebrow: string;
+  storyPageHeading: string;
+  storyPageLead: string;
+  storyChapter1Title: string;
+  storyChapter1Body: string;
+  storyChapter2Title: string;
+  storyChapter2Body: string;
+  storyChapter3Title: string;
+  storyChapter3Body: string;
+  sideCartTitle: string;
+  minimizeCart: string;
   reviewsEyebrow: string;
   reviewsHeading: string;
   reviewsSubheading: string;
@@ -112,6 +128,7 @@ const EN: Dictionary = {
   navHome: 'Home',
   navMenu: 'Menu',
   navAbout: 'Standard',
+  navStory: 'Our Story',
   navReviews: 'Reviews',
   navLocation: 'Contact',
   navAdmin: 'Admin',
@@ -163,6 +180,26 @@ const EN: Dictionary = {
   pillar4Title: 'NEIGHBORLY CARE',
   pillar4Desc:
     'Proudly serving neighbors at 130-F1, LDA Avenue One and surrounding Lahore communities with reliable consistency.',
+  storyEyebrow: 'Behind the Wordmark',
+  storyQuoteHeading: '“MAKE EVERYONE HUNGRY, MAKE OTHERS ZOOM.”',
+  storyBody:
+    'The name MEHMOZ was born from an unpretentious love for wholesome cooking. When someone opens a warm tray of slow-steamed biryani or garlic-tarka daal, everyone around feels hungry—and everyone rushes in. That energy defines every box that leaves our kitchen counter.',
+  readFullStory: 'READ THE FULL STORY',
+  storyPageEyebrow: 'THE MEHMOZ STORY • 130-F1 LDA AVENUE ONE, LAHORE',
+  storyPageHeading: 'BUILT ON HONEST HOMEMADE COOKING',
+  storyPageLead:
+    'From a warm family kitchen in Lahore to a trusted neighborhood takeaway and 30-minute delivery spot.',
+  storyChapter1Title: 'What “MEHMOZ” Means',
+  storyChapter1Body:
+    'MEHMOZ stands for “Make Everyone Hungry, Make Others Zoom.” Every letter captures the joy of sharing freshly prepared homemade food that brings families and neighbors together the moment the box opens.',
+  storyChapter2Title: 'The Emblem & Family Hospitality',
+  storyChapter2Body:
+    'Our monochrome emblem honors elder warmth, sincerity, and old-school hospitality—cooking with clean ingredients, zero recycled oils, and care you can trust for your own table.',
+  storyChapter3Title: 'Fresh Kitchen & 30-Minute Turnaround',
+  storyChapter3Body:
+    'Operating from 130-F1, LDA Avenue One, Lahore, our kitchen packs orders fresh in food-grade sealed boxes, targeting a ~30-minute preparation and delivery window once confirmed.',
+  sideCartTitle: 'Live Order Bag',
+  minimizeCart: 'Hide side cart',
   reviewsEyebrow: 'ONLINE MAP RATING & REVIEWS',
   reviewsHeading: 'LOVED BY LAHORE NEIGHBORS',
   reviewsSubheading:
@@ -243,6 +280,7 @@ const UR: Dictionary = {
   navHome: 'ہوم',
   navMenu: 'مینو',
   navAbout: 'معیار',
+  navStory: 'ہماری کہانی',
   navReviews: 'ریویوز',
   navLocation: 'رابطہ',
   navAdmin: 'ایڈمن',
@@ -289,6 +327,26 @@ const UR: Dictionary = {
   pillar3Desc: 'آن لائن یا واٹس ایپ پر آرڈر کریں — تصدیق کے بعد 30 منٹ میں ڈیلیوری یا پک اپ۔',
   pillar4Title: 'پڑوسیوں کی خدمت',
   pillar4Desc: '130-F1، ایل ڈی اے ایونیو ون اور قریبی لاہور علاقوں میں قابلِ اعتماد سروس۔',
+  storyEyebrow: 'نام کی کہانی',
+  storyQuoteHeading: '“MAKE EVERYONE HUNGRY, MAKE OTHERS ZOOM.”',
+  storyBody:
+    'MEHMOZ کا نام خالص گھریلو کھانے کی محبت سے جڑا ہے۔ جب کوئی گرم بریانی یا لہسن تڑکا دال کی ٹرے کھولتا ہے تو آس پاس سب کو بھوک لگ جاتی ہے اور سب دوڑتے ہوئے آتے ہیں — یہی جذبہ ہمارے کچن کے ہر ڈبے میں شامل ہے۔',
+  readFullStory: 'مکمل کہانی پڑھیں',
+  storyPageEyebrow: 'MEHMOZ کی کہانی • 130-F1 ایل ڈی اے ایونیو ون، لاہور',
+  storyPageHeading: 'خالص گھریلو ذائقے اور اعتماد پر مبنی',
+  storyPageLead:
+    'لاہور کے ایک گھریلو کچن سے پڑوسیوں کے لیے قابلِ اعتماد ٹیک اوے اور 30 منٹ ڈیلیوری تک کا سفر۔',
+  storyChapter1Title: '“MEHMOZ” کا مطلب',
+  storyChapter1Body:
+    'MEHMOZ کا مطلب ہے “Make Everyone Hungry, Make Others Zoom”۔ ہر لفظ تازہ تیار شدہ گھریلو کھانے کی اس خوشی کو ظاہر کرتا ہے جو خاندان اور پڑوسیوں کو ایک دسترخوان پر اکٹھا کر دیتی ہے۔',
+  storyChapter2Title: 'بزرگوں کی گرمجوشی اور روایتی مہمان نوازی',
+  storyChapter2Body:
+    'ہمارا مونوگرام لوگو خلوص، دیانتداری اور خاندانی مہمان نوازی کی علامت ہے — صاف اجزاء اور بغیر پرانے تیل کے خالص کھانا۔',
+  storyChapter3Title: '130-F1 ایل ڈی اے ایونیو ون اور 30 منٹ تیاری',
+  storyChapter3Body:
+    '130-F1، ایل ڈی اے ایونیو ون، لاہور سے ہر آرڈر تازہ تیار ہو کر فوڈ گریڈ سیلڈ بکس میں پیک کیا جاتا ہے اور تصدیق کے بعد ~30 منٹ میں ڈیلیوری یا پک اپ کا ہدف رکھا جاتا ہے۔',
+  sideCartTitle: 'لائیو آرڈر کارٹ',
+  minimizeCart: 'سائیڈ کارٹ بند کریں',
   reviewsEyebrow: 'آن لائن میپ ریٹنگ اور ریویوز',
   reviewsHeading: 'لاہور کے صارفین کی پسند',
   reviewsSubheading:

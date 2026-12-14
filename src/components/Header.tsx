@@ -27,14 +27,11 @@ export function Header({
     <header className="sticky top-0 z-40 border-b border-paper-border bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-paper-border bg-white p-1 shadow-sm">
+          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-paper-border bg-white shadow-sm">
             <img
-              src="/assets/mehmoz-logo-tight.png"
-              onError={(e) => {
-                e.currentTarget.src = business.logoPath || '/assets/mehmoz-logo.png';
-              }}
+              src={business.logoPath || '/assets/mehmoz-logo.png'}
               alt={business.name}
-              className="h-full w-full object-contain"
+              className="h-full w-full scale-[1.25] object-contain"
             />
           </div>
           <div className="hidden sm:block">
@@ -47,25 +44,28 @@ export function Header({
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-6 text-xs font-bold uppercase tracking-wider text-ink-muted lg:flex">
-          <a
-            href="#top"
+        <nav className="hidden items-center gap-5 text-xs font-bold uppercase tracking-wider text-ink-muted lg:flex">
+          <Link
+            href="/"
             className="border-b-2 border-brand pb-0.5 text-ink transition hover:text-brand"
           >
             {dict.navHome}
-          </a>
-          <a href="#menu" className="pb-0.5 transition hover:text-brand">
+          </Link>
+          <Link href="/#menu" className="pb-0.5 transition hover:text-brand">
             {dict.navMenu}
-          </a>
-          <a href="#standard" className="pb-0.5 transition hover:text-brand">
+          </Link>
+          <Link href="/#standard" className="pb-0.5 transition hover:text-brand">
             {dict.navAbout}
-          </a>
-          <a href="#reviews" className="pb-0.5 transition hover:text-brand">
+          </Link>
+          <Link href="/story" className="pb-0.5 transition hover:text-brand">
+            {dict.navStory}
+          </Link>
+          <Link href="/#reviews" className="pb-0.5 transition hover:text-brand">
             {dict.navReviews}
-          </a>
-          <a href="#location" className="pb-0.5 transition hover:text-brand">
+          </Link>
+          <Link href="/#location" className="pb-0.5 transition hover:text-brand">
             {dict.navLocation}
-          </a>
+          </Link>
           <Link
             href="/admin"
             className="inline-flex items-center gap-1 pb-0.5 text-ink-subtle transition hover:text-brand"

@@ -9,14 +9,11 @@ export function Footer({ business, dict }: { business: BusinessSettings; dict: D
     <footer className="border-t border-white/10 bg-charcoal text-white">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6">
         <div className="flex items-center gap-3.5">
-          <div className="h-12 w-12 overflow-hidden rounded-xl bg-white p-1">
+          <div className="h-12 w-12 overflow-hidden rounded-xl bg-white">
             <img
-              src="/assets/mehmoz-logo-tight.png"
-              onError={(e) => {
-                e.currentTarget.src = business.logoPath || '/assets/mehmoz-logo.png';
-              }}
+              src={business.logoPath || '/assets/mehmoz-logo.png'}
               alt={business.name}
-              className="h-full w-full object-contain"
+              className="h-full w-full scale-[1.25] object-contain"
             />
           </div>
           <div>
@@ -28,18 +25,21 @@ export function Footer({ business, dict }: { business: BusinessSettings; dict: D
         </div>
 
         <div className="flex flex-wrap items-center gap-5 text-xs font-bold uppercase tracking-wider text-white/80">
-          <a href="#menu" className="hover:text-brand">
+          <Link href="/#menu" className="hover:text-brand">
             {dict.navMenu}
-          </a>
-          <a href="#standard" className="hover:text-brand">
+          </Link>
+          <Link href="/#standard" className="hover:text-brand">
             {dict.navAbout}
-          </a>
-          <a href="#reviews" className="hover:text-brand">
+          </Link>
+          <Link href="/story" className="hover:text-brand">
+            {dict.navStory}
+          </Link>
+          <Link href="/#reviews" className="hover:text-brand">
             {dict.navReviews}
-          </a>
-          <a href="#location" className="hover:text-brand">
+          </Link>
+          <Link href="/#location" className="hover:text-brand">
             {dict.navLocation}
-          </a>
+          </Link>
           <a
             href={business.whatsappChatUrl}
             target="_blank"

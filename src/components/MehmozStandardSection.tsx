@@ -34,7 +34,7 @@ export function MehmozStandardSection({ dict }: { dict: Dictionary }) {
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-widest text-brand">
             • {dict.standardEyebrow}
           </span>
-          <p className="mt-4 font-serifAccent text-xl italic text-brand sm:text-2xl">
+          <p className="mt-4 font-sans text-sm font-extrabold uppercase tracking-widest text-brand sm:text-base">
             {dict.standardItalic}
           </p>
           <h2 className="mt-1 font-display text-3xl uppercase tracking-wide text-white sm:text-5xl">

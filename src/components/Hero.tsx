@@ -89,7 +89,7 @@ export function Hero({
               </h1>
               <p
                 dir="ltr"
-                className="font-serifAccent text-2xl italic text-white/95 sm:text-3xl rtl:text-right"
+                className="font-sans text-xl font-bold tracking-wide text-white/95 sm:text-2xl rtl:text-right"
               >
                 “Make Others Zoom.”
               </p>
@@ -147,24 +147,21 @@ export function Hero({
             </div>
           </div>
 
-          {/* Right Panel: Compact Perfect-Circle MEHMOZ Brand Logo */}
-          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+          {/* Right Panel: Larger Round MEHMOZ Brand Logo shifted slightly toward center */}
+          <div className="flex items-center justify-center lg:col-span-5 lg:-translate-x-10 rtl:lg:translate-x-10">
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-2.5 rounded-full bg-brand/30 blur-xl"
+                className="absolute -inset-4 rounded-full bg-brand/30 blur-2xl"
               />
               <div
                 data-testid="hero-logo-panel"
-                className="relative flex h-40 w-40 items-center justify-center overflow-hidden rounded-full border-[3px] border-brand/80 bg-white p-3 shadow-2xl ring-4 ring-white/10 sm:h-44 sm:w-44 md:h-48 md:w-48"
+                className="relative flex h-64 w-64 items-center justify-center overflow-hidden rounded-full border-4 border-brand/80 bg-white shadow-2xl ring-4 ring-white/10 sm:h-72 sm:w-72 md:h-80 md:w-80"
               >
                 <img
-                  src="/assets/mehmoz-logo-tight.png"
-                  onError={(e) => {
-                    e.currentTarget.src = business.logoPath || '/assets/mehmoz-logo.png';
-                  }}
+                  src={business.logoPath || '/assets/mehmoz-logo.png'}
                   alt={`${business.name} — ${business.tagline}`}
-                  className="h-auto w-[82%] object-contain"
+                  className="h-full w-full scale-[1.24] object-contain"
                 />
               </div>
             </div>

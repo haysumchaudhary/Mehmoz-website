@@ -122,7 +122,7 @@ export function MenuSection({
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-white shadow-lg">
                 <UtensilsCrossed className="h-6 w-6" />
               </div>
-              <p className="mt-4 font-serifAccent text-lg italic text-brand">
+              <p className="mt-4 font-sans text-xs font-extrabold uppercase tracking-widest text-brand">
                 Fresh, Owner-Verified Menu
               </p>
               <h3 className="mt-1 font-display text-2xl uppercase tracking-wide sm:text-3xl">
@@ -245,15 +245,11 @@ export function MenuSection({
                           />
                         ) : (
                           <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-charcoal-elevated px-4 text-center">
-                            <div className="rounded-2xl bg-white p-2.5 shadow-sm">
+                            <div className="h-24 w-24 overflow-hidden rounded-2xl bg-white shadow-sm">
                               <img
-                                src="/assets/mehmoz-logo-tight.png"
-                                onError={(e) => {
-                                  e.currentTarget.src =
-                                    business.logoPath || '/assets/mehmoz-logo.png';
-                                }}
+                                src={business.logoPath || '/assets/mehmoz-logo.png'}
                                 alt={business.name}
-                                className="h-20 w-20 object-contain"
+                                className="h-full w-full scale-[1.25] object-contain"
                               />
                             </div>
                           </div>
@@ -282,8 +278,8 @@ export function MenuSection({
 
                       <div className="flex flex-1 flex-col p-5">
                         <div
-                          className={`font-serifAccent text-sm italic ${
-                            isOrangeFeature ? 'text-white/95' : 'text-brand'
+                          className={`font-sans text-[11px] font-extrabold uppercase tracking-wider ${
+                            isOrangeFeature ? 'text-white/90' : 'text-brand'
                           }`}
                         >
                           {kicker}

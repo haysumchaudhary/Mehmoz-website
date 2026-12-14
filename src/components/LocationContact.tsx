@@ -11,7 +11,7 @@ import {
   Star,
   Truck,
 } from 'lucide-react';
-import locationMapImg from '@/assets/mehmoz-location-map.jpg';
+import locationMapImg from '@/assets/mehmoz-location-map.png';
 import type { Dictionary } from '@/lib/i18n';
 import { formatPKR, toFiniteNumber } from '@/lib/pricing';
 import type { BusinessSettings } from '@/lib/types';
@@ -57,19 +57,19 @@ export function LocationContact({ business, dict }: LocationContactProps) {
 
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Verified Location Map Pin Card */}
-          <div className="overflow-hidden rounded-3xl border border-paper-border bg-paper shadow-card lg:col-span-5">
+          <div className="overflow-hidden rounded-3xl border border-paper-border bg-paper shadow-card lg:col-span-5 lg:self-start">
             <a
               href={business.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative block h-64 w-full overflow-hidden bg-paper-warm"
+              className="group relative block w-full overflow-hidden bg-paper-warm"
             >
               <img
                 src={locationMapImg.src}
                 alt="MEHMOZ location pin near LDA Complex (Avenue 1), Dar-e-Arqam School, and Riseonic Heights"
-                className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                className="block h-auto w-full object-contain transition duration-300 group-hover:scale-[1.03]"
               />
-              <span className="absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-3 py-1.5 text-xs font-bold text-ink shadow-md backdrop-blur-sm">
+              <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-3 py-1.5 text-xs font-bold text-ink shadow-md backdrop-blur-sm">
                 <span>Open in Maps</span>
                 <ExternalLink className="h-3.5 w-3.5 text-brand" />
               </span>

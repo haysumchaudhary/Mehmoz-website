@@ -27,9 +27,12 @@ export function Header({
     <header className="sticky top-0 z-40 border-b border-paper-border bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-paper-border bg-white p-0.5 shadow-sm">
+          <div className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-paper-border bg-white p-1 shadow-sm">
             <img
-              src={business.logoPath || '/assets/mehmoz-logo.png'}
+              src="/assets/mehmoz-logo-tight.png"
+              onError={(e) => {
+                e.currentTarget.src = business.logoPath || '/assets/mehmoz-logo.png';
+              }}
               alt={business.name}
               className="h-full w-full object-contain"
             />

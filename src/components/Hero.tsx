@@ -147,48 +147,25 @@ export function Hero({
             </div>
           </div>
 
-          {/* Right Panel: Official MEHMOZ Brand Logo Showcase */}
+          {/* Right Panel: Compact Perfect-Circle MEHMOZ Brand Logo */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="relative w-full max-w-sm">
+            <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-4 rounded-[2rem] bg-brand/25 blur-2xl"
+                className="absolute -inset-2.5 rounded-full bg-brand/30 blur-xl"
               />
               <div
                 data-testid="hero-logo-panel"
-                className="relative overflow-hidden rounded-3xl border-2 border-brand/70 bg-white shadow-2xl"
+                className="relative flex h-40 w-40 items-center justify-center overflow-hidden rounded-full border-[3px] border-brand/80 bg-white p-3 shadow-2xl ring-4 ring-white/10 sm:h-44 sm:w-44 md:h-48 md:w-48"
               >
-                <div className="flex items-center justify-center bg-white p-6 sm:p-8">
-                  <img
-                    src={business.logoPath || '/assets/mehmoz-logo.png'}
-                    alt={`${business.name} — ${business.tagline}`}
-                    className="h-auto w-full max-w-[260px] object-contain"
-                  />
-                </div>
-                <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-brand/30 bg-charcoal-card px-2 py-3 text-center text-white rtl:divide-x-reverse">
-                  <div>
-                    <div className="font-display text-base text-brand tabular-nums">
-                      ~{deliveryMinutes} MIN
-                    </div>
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-white/70">
-                      Delivery
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-display text-base text-white tabular-nums">
-                      {ratingScore !== null ? `${ratingScore.toFixed(1)} ★` : 'Takeaway'}
-                    </div>
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-white/70">
-                      {ratingScore !== null ? 'Map Rating' : 'Pickup'}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="font-display text-base text-white">130-F1</div>
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-white/70">
-                      LDA Ave 1
-                    </div>
-                  </div>
-                </div>
+                <img
+                  src="/assets/mehmoz-logo-tight.png"
+                  onError={(e) => {
+                    e.currentTarget.src = business.logoPath || '/assets/mehmoz-logo.png';
+                  }}
+                  alt={`${business.name} — ${business.tagline}`}
+                  className="h-auto w-[82%] object-contain"
+                />
               </div>
             </div>
           </div>

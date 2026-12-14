@@ -11,7 +11,10 @@ export function Footer({ business, dict }: { business: BusinessSettings; dict: D
         <div className="flex items-center gap-3.5">
           <div className="h-12 w-12 overflow-hidden rounded-xl bg-white p-1">
             <img
-              src={business.logoPath || '/assets/mehmoz-logo.png'}
+              src="/assets/mehmoz-logo-tight.png"
+              onError={(e) => {
+                e.currentTarget.src = business.logoPath || '/assets/mehmoz-logo.png';
+              }}
               alt={business.name}
               className="h-full w-full object-contain"
             />

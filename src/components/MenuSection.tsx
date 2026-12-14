@@ -245,11 +245,15 @@ export function MenuSection({
                           />
                         ) : (
                           <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-charcoal-elevated px-4 text-center">
-                            <div className="rounded-2xl bg-white p-2 shadow-sm">
+                            <div className="rounded-2xl bg-white p-2.5 shadow-sm">
                               <img
-                                src={business.logoPath || '/assets/mehmoz-logo.png'}
+                                src="/assets/mehmoz-logo-tight.png"
+                                onError={(e) => {
+                                  e.currentTarget.src =
+                                    business.logoPath || '/assets/mehmoz-logo.png';
+                                }}
                                 alt={business.name}
-                                className="h-16 w-16 object-contain"
+                                className="h-20 w-20 object-contain"
                               />
                             </div>
                           </div>

@@ -1,10 +1,11 @@
-const CACHE_NAME = 'mehmoz-pwa-v4';
+const CACHE_NAME = 'mehmoz-pwa-v5';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
   '/assets/mehmoz-logo.png',
   '/icon-192.png',
   '/icon-512.png',
+  '/icon-maskable-512.png',
   '/apple-touch-icon.png',
   '/favicon.ico',
 ];

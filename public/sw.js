@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mehmoz-pwa-v3';
+const CACHE_NAME = 'mehmoz-pwa-v4';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
